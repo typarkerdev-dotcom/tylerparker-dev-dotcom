@@ -46,6 +46,106 @@ body::before {
   .bulb, .rise { animation: none; }
 }
 
+/* Forest: drifting fog and fireflies in the hero */
+.fog {
+  width: 200%;
+  background: radial-gradient(ellipse 30% 60% at 25% 60%, rgb(243 239 230 / .10), transparent 70%),
+              radial-gradient(ellipse 25% 55% at 75% 50%, rgb(243 239 230 / .08), transparent 70%);
+  filter: blur(18px);
+}
+.fog-a { animation: fog-drift 70s ease-in-out infinite alternate; }
+.fog-b { animation: fog-drift 48s ease-in-out infinite alternate-reverse; opacity: .8; }
+@keyframes fog-drift { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+.firefly {
+  width: 4px; height: 4px; border-radius: 9999px;
+  background: #ffd98a; box-shadow: 0 0 10px 3px rgb(255 200 110 / .55);
+  opacity: 0; animation-name: firefly; animation-timing-function: ease-in-out; animation-iteration-count: infinite;
+}
+@keyframes firefly {
+  0%, 100% { opacity: 0; transform: translate(0, 0) }
+  25% { opacity: .9 }
+  50% { opacity: .35; transform: translate(14px, -18px) }
+  75% { opacity: .85; transform: translate(-8px, -30px) }
+}
+
+/* Margin art: a different forest scene beside each section */
+.sway { animation: sway 9s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-1.5deg) } to { transform: rotate(2deg) } }
+
+.film-strip {
+  background-color: #1a110b;
+  background-image:
+    radial-gradient(circle, var(--color-ink) 2.5px, transparent 3px),
+    radial-gradient(circle, var(--color-ink) 2.5px, transparent 3px),
+    linear-gradient(to bottom, transparent 0 5px, rgb(138 90 58 / .6) 5px 100%);
+  background-size: 10px 14px, 10px 14px, 22px 36px;
+  background-position: 0 0, 100% 0, 50% 0;
+  background-repeat: repeat-y;
+  animation: film-roll 14s linear infinite;
+}
+@keyframes film-roll { from { transform: translateY(0) } to { transform: translateY(-252px) } }
+
+.trunk {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, rgb(0 0 0 / .28) 7px 9px),
+    linear-gradient(90deg, #3d2a1d, #6b4a32 45%, #5a3a24 75%, #3d2a1d);
+  border-radius: 0 14px 14px 0;
+}
+.owl-eyes { transform-box: fill-box; transform-origin: center; animation: blink 6s infinite; }
+@keyframes blink { 0%, 91%, 97%, 100% { transform: scaleY(1) } 94% { transform: scaleY(.1) } }
+
+.needle-fall { animation-name: needle-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes needle-fall { from { transform: translateY(-4%) } to { transform: translateY(100%) } }
+.needle {
+  width: 2px; height: 14px; border-radius: 2px; background: var(--color-cedar); opacity: .75;
+  transform: rotate(var(--tilt)); animation: needle-spin 4s ease-in-out infinite alternate;
+}
+@keyframes needle-spin { from { transform: translateX(0) rotate(var(--tilt)) } to { transform: translateX(14px) rotate(calc(var(--tilt) + 80deg)) } }
+
+.fern { transform-box: fill-box; transform-origin: 0% 100%; animation: fern 8s ease-in-out infinite alternate; }
+@keyframes fern { from { transform: rotate(-2deg) } to { transform: rotate(2.5deg) } }
+
+.ray { animation: ray 9s ease-in-out infinite alternate; }
+@keyframes ray { from { opacity: .15 } to { opacity: .6 } }
+
+.spore {
+  width: 3px; height: 3px; border-radius: 9999px; background: #e3e8b0;
+  box-shadow: 0 0 8px 2px rgb(220 230 150 / .45); opacity: 0;
+  animation-name: spore; animation-timing-function: ease-out; animation-iteration-count: infinite;
+}
+@keyframes spore { 0% { opacity: 0; transform: translate(0, 0) } 30% { opacity: .85 } 100% { opacity: 0; transform: translate(10px, -120px) } }
+
+.lichen { transform-box: fill-box; transform-origin: 50% 0%; animation: lichen 7s ease-in-out infinite alternate; }
+@keyframes lichen { from { transform: rotate(-4deg) } to { transform: rotate(4deg) } }
+
+.bird { animation: hop 7s ease-in-out infinite; }
+@keyframes hop { 0%, 80%, 88%, 96%, 100% { transform: translateY(0) } 84% { transform: translateY(-5px) } 92% { transform: translateY(-3px) } }
+
+.fox-tail { animation: tail 3.5s ease-in-out infinite alternate; }
+@keyframes tail { from { transform: rotate(-6deg) } to { transform: rotate(5deg) } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sway, .film-strip, .owl-eyes, .needle-fall, .needle, .fern, .ray, .lichen, .bird, .fox-tail { animation: none; }
+  .spore { animation: none; opacity: .5; }
+  .needle-fall { display: none; }
+}
+
+/* Ferns and mushrooms grow in once on load */
+.grow-in { transform-box: fill-box; transform-origin: 0% 100%; animation: grow-in 1.4s cubic-bezier(.22,1,.36,1) both; }
+@keyframes grow-in { from { opacity: 0; transform: scale(.5) } to { opacity: 1; transform: none } }
+.sprout { transform-box: fill-box; transform-origin: 50% 100%; animation: sprout .9s cubic-bezier(.22,1,.36,1) both; }
+@keyframes sprout { from { opacity: 0; transform: scaleY(0) } to { opacity: 1; transform: none } }
+
+/* Section headings fade up as they scroll into view, where the browser supports scroll-driven CSS */
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grow-in, .sprout, .reveal { animation: none; }
+}
+
 ::selection { background: var(--color-marquee); color: var(--color-ink); }
 a:focus-visible { outline: 2px solid var(--color-marquee); outline-offset: 3px; border-radius: 4px; }
 

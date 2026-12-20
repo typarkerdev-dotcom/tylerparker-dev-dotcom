@@ -9,8 +9,10 @@ import resume from '~/data/resume.json'
       <div class="pointer-events-none absolute inset-0" aria-hidden="true">
         <div class="absolute -top-40 left-1/2 h-[32rem] w-[32rem] -translate-x-1/2 rounded-full bg-marquee/12 blur-[110px]" />
         <div class="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-cedar/20 blur-[100px]" />
+        <div class="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-moss/15 blur-[110px]" />
       </div>
-      <div class="relative mx-auto grid max-w-5xl items-center gap-10 px-5 pb-16 pt-12 md:grid-cols-[1.6fr_1fr] md:pb-20 md:pt-20">
+      <ForestBackdrop />
+      <div class="relative z-10 mx-auto grid max-w-5xl items-center gap-10 px-5 pb-40 pt-12 md:grid-cols-[1.6fr_1fr] md:pb-56 md:pt-20">
         <div>
           <p class="rise flex items-center gap-2.5 text-sm font-medium text-marquee">
             <span class="bulb" aria-hidden="true" />Now showing in {{ resume.location }}
@@ -36,10 +38,12 @@ import resume from '~/data/resume.json'
     </section>
 
     <!-- Perspective -->
-    <section id="perspective" class="scroll-mt-16 border-t border-line/60 bg-film">
-      <div class="mx-auto max-w-3xl px-5 py-16 md:py-20">
+    <section id="perspective" class="relative scroll-mt-16 overflow-hidden border-t border-line/60 bg-film">
+      <SideDecor side="left"><DecorFerns /></SideDecor>
+      <SideDecor side="right"><DecorRays /></SideDecor>
+      <div class="relative z-10 mx-auto max-w-3xl px-5 py-16 md:py-20">
         <p class="text-sm font-medium text-marquee">{{ resume.perspective.label }}</p>
-        <h2 class="mt-3 font-display font-extrabold uppercase text-4xl leading-none md:text-5xl">{{ resume.perspective.title }}</h2>
+        <h2 class="reveal mt-3 font-display font-extrabold uppercase text-4xl leading-none md:text-5xl">{{ resume.perspective.title }}</h2>
         <div class="mt-8 space-y-5 text-lg leading-relaxed text-paper/85 md:text-xl">
           <p v-for="p in resume.perspective.paragraphs" :key="p">{{ p }}</p>
         </div>
@@ -47,10 +51,12 @@ import resume from '~/data/resume.json'
     </section>
 
     <!-- Selected work -->
-    <section class="border-t border-cedar/40 bg-bark">
-      <div class="mx-auto max-w-5xl px-5 py-16 md:py-20">
+    <section class="relative overflow-hidden border-t border-cedar/40 bg-bark">
+      <SideDecor side="left" wide><DecorTrunkOwl /></SideDecor>
+      <SideDecor side="right" wide><DecorNeedles /></SideDecor>
+      <div class="relative z-10 mx-auto max-w-5xl px-5 py-16 md:py-20">
         <p class="text-sm font-medium text-marquee">Selected work</p>
-        <h2 class="mt-3 font-display font-extrabold uppercase text-4xl leading-none md:text-5xl">Problems I've solved.</h2>
+        <h2 class="reveal mt-3 font-display font-extrabold uppercase text-4xl leading-none md:text-5xl">Problems I've solved.</h2>
         <div class="mt-10 space-y-10">
           <article v-for="h in resume.highlights" :key="h.title" class="border-t border-cedar/50 pt-7">
             <h3 class="max-w-3xl font-display font-extrabold uppercase text-3xl leading-none md:text-4xl">{{ h.title }}</h3>
@@ -64,10 +70,12 @@ import resume from '~/data/resume.json'
     </section>
 
     <!-- Experience -->
-    <section id="experience" class="scroll-mt-16 border-t border-line/60">
-      <div class="mx-auto max-w-5xl px-5 py-16 md:py-20">
+    <section id="experience" class="relative scroll-mt-16 overflow-hidden border-t border-line/60">
+      <SideDecor side="left" wide><DecorBough /></SideDecor>
+      <SideDecor side="right" wide><DecorFilmStrip /></SideDecor>
+      <div class="relative z-10 mx-auto max-w-5xl px-5 py-16 md:py-20">
         <p class="text-sm font-medium text-marquee">Experience</p>
-        <h2 class="mt-3 font-display font-extrabold uppercase text-4xl leading-none md:text-5xl">Every side of a software team.</h2>
+        <h2 class="reveal mt-3 font-display font-extrabold uppercase text-4xl leading-none md:text-5xl">Every side of a software team.</h2>
         <div class="mt-10 space-y-10">
           <article v-for="j in resume.jobs" :key="j.role + j.years" class="grid gap-2 border-t border-line pt-7 md:grid-cols-[11rem_1fr] md:gap-6">
             <p class="text-sm font-medium text-dim md:pt-2">{{ j.years }}</p>
@@ -91,10 +99,12 @@ import resume from '~/data/resume.json'
     </section>
 
     <!-- Skills and education -->
-    <section id="skills" class="scroll-mt-16 border-t border-line/60 bg-reel">
-      <div class="mx-auto max-w-5xl px-5 py-16 md:py-20">
+    <section id="skills" class="relative scroll-mt-16 overflow-hidden border-t border-line/60 bg-reel">
+      <SideDecor side="left" wide><DecorMoss /></SideDecor>
+      <SideDecor side="right" wide><DecorLichen /></SideDecor>
+      <div class="relative z-10 mx-auto max-w-5xl px-5 py-16 md:py-20">
         <p class="text-sm font-medium text-marquee">Skills</p>
-        <h2 class="mt-3 font-display font-extrabold uppercase text-4xl leading-none md:text-5xl">Tools of the trade.</h2>
+        <h2 class="reveal mt-3 font-display font-extrabold uppercase text-4xl leading-none md:text-5xl">Tools of the trade.</h2>
         <div class="mt-10 grid gap-8 md:grid-cols-3">
           <div v-for="s in resume.skills" :key="s.group">
             <h3 class="text-sm font-medium text-dim">{{ s.group }}</h3>

@@ -3,11 +3,12 @@ import resume from '~/data/resume.json'
 </script>
 
 <template>
-  <footer id="contact" class="scroll-mt-16 border-t border-cedar/40 bg-bark">
-    <div class="mx-auto grid max-w-5xl gap-8 px-5 py-14 md:grid-cols-[1.3fr_1fr] md:py-16">
+  <footer id="contact" class="relative scroll-mt-16 overflow-hidden border-t border-cedar/40 bg-bark">
+    <SideDecor side="right" wide><DecorFox /></SideDecor>
+    <div class="relative z-10 mx-auto grid max-w-5xl gap-8 px-5 py-14 md:grid-cols-[1.3fr_1fr] md:py-16">
       <div>
         <p class="text-sm font-medium text-marquee">Contact</p>
-        <h2 class="mt-3 font-display font-extrabold uppercase text-4xl leading-tight md:text-5xl">
+        <h2 class="reveal mt-3 font-display font-extrabold uppercase text-4xl leading-tight md:text-5xl">
           Building something people love? <span class="text-ember/70">Let's talk.</span>
         </h2>
         <div class="mt-8"><ContactForm /></div>

@@ -48,7 +48,6 @@ useHead({ script: [{ src: '/deck.js', defer: true, tagPosition: 'bodyClose' }] }
               <rect x="11" y="26" width="6" height="10" fill="#0a2c22" /><rect x="18" y="4" width="4" height="10" fill="#0a2c22" />
               <g class="smoke" fill="#ffffff" opacity=".5"><circle cx="20" cy="0" r="3" /><circle cx="20" cy="0" r="3" /><circle cx="20" cy="0" r="3" /></g>
             </g>
-            <g class="sign" transform="translate(96 332)"><rect x="3" y="8" width="3" height="30" fill="#0a2c22" /><path d="M0 0 H38 L44 7 L38 14 H0Z" fill="#d9ec9f" /><text x="5" y="11">PDX</text></g>
             <path d="M40 380 C120 360 140 320 200 300 S300 250 330 210 S390 160 420 140" fill="none" stroke="#d9ec9f" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" />
             <g font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#fff">
               <circle cx="60" cy="375" r="7" fill="#d9ec9f" /><text x="74" y="380">Discovery</text>

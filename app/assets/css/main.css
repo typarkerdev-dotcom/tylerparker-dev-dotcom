@@ -54,7 +54,6 @@ a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, 
 .art { position: relative; }
 .ridge { width: 100%; height: auto; display: block; }
 .ridge .star { fill: #fff; }
-.ridge .sign text { font: 700 10px Inter, sans-serif; fill: #16201c; }
 .climber { offset-path: path('M40 380 C120 360 140 320 200 300 S300 250 330 210 S390 160 420 140'); offset-rotate: 0deg; offset-distance: 100%; }
 .climber text { font: 800 12px var(--head); fill: #fff; }
 /* One wave along the bottom of the hero, drawn as a repeating mask tile that slides sideways */

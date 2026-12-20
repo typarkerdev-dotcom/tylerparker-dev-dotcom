@@ -131,18 +131,11 @@ body::before {
   .needle-fall { display: none; }
 }
 
-/* Sun shower beside Selected work */
-.sun {
-  background: radial-gradient(circle, #ffe9b0 0 38%, #ffd98a 45%, rgb(255 200 110 / 0) 70%);
-  box-shadow: 0 0 60px 24px rgb(255 205 120 / .25);
-  animation: sun-glow 6s ease-in-out infinite alternate;
-}
-@keyframes sun-glow { from { opacity: .75; transform: scale(.96) } to { opacity: 1; transform: scale(1.04) } }
+/* Rain beside Selected work */
 .rain-fall { animation-name: rain-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
 @keyframes rain-fall { from { transform: translateY(-8%) } to { transform: translateY(105%) } }
-.raindrop { width: 1.5px; border-radius: 2px; background: linear-gradient(to bottom, rgb(255 233 176 / 0), rgb(233 240 236 / .9)); }
+.raindrop { width: 1.5px; border-radius: 2px; background: linear-gradient(to bottom, rgb(233 240 236 / 0), rgb(233 240 236 / .9)); }
 @media (prefers-reduced-motion: reduce) {
-  .sun { animation: none; }
   .rain-fall { animation: none; transform: translateY(30%); }
 }
 

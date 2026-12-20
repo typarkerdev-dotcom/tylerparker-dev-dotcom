@@ -37,6 +37,15 @@
       ]
     }
   ],
+  "perspective": {
+    "label": "Perspective",
+    "title": "Why range matters now.",
+    "paragraphs": [
+      "AI tools have made it faster than ever to write code, mock up a screen or draft a spec. What they haven't made easier is deciding what's worth building, and making sure the pieces fit together once they're built.",
+      "When one person can go from a user interview to a Figma design to working code, the hard part shifts. It's less about any single step and more about the handoffs between them: the requirement that got lost in translation, the design that didn't account for the data, the feature that passed its tests but missed the point.",
+      "That's where I've spent my career. I've sat with the people who use the software, written the requirements, tested the result and shipped the code. AI makes each of those steps quicker. Having done all of them is what lets me keep a product cohesive from the first conversation to the release."
+    ]
+  },
   "jobs": [
     {
       "role": "Software Engineer",

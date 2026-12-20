@@ -52,6 +52,17 @@ import resume from '~/data/resume.json'
       </div>
     </section>
 
+    <!-- Perspective -->
+    <section id="perspective" class="scroll-mt-16 border-t border-line/60 bg-film">
+      <div class="mx-auto max-w-3xl px-5 py-16 md:py-20">
+        <p class="text-sm font-medium text-marquee">{{ resume.perspective.label }}</p>
+        <h2 class="mt-3 font-display font-extrabold uppercase text-4xl leading-none md:text-5xl">{{ resume.perspective.title }}</h2>
+        <div class="mt-8 space-y-5 text-lg leading-relaxed text-paper/85 md:text-xl">
+          <p v-for="p in resume.perspective.paragraphs" :key="p">{{ p }}</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Experience -->
     <section id="experience" class="scroll-mt-16 border-t border-line/60">
       <div class="mx-auto max-w-5xl px-5 py-16 md:py-20">

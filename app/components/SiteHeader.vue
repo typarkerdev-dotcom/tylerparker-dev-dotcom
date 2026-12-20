@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const links = [
+  { href: '#perspective', label: 'Perspective' },
   { href: '#experience', label: 'Experience' },
   { href: '#skills', label: 'Skills' },
   { href: '#contact', label: 'Contact' }

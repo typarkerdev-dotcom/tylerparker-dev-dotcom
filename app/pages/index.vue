@@ -35,11 +35,22 @@ import resume from '~/data/resume.json'
       </div>
     </section>
 
+    <!-- Perspective -->
+    <section id="perspective" class="scroll-mt-16 border-t border-line/60 bg-film">
+      <div class="mx-auto max-w-3xl px-5 py-16 md:py-20">
+        <p class="text-sm font-medium text-marquee">{{ resume.perspective.label }}</p>
+        <h2 class="mt-3 font-display font-extrabold uppercase text-4xl leading-none md:text-5xl">{{ resume.perspective.title }}</h2>
+        <div class="mt-8 space-y-5 text-lg leading-relaxed text-paper/85 md:text-xl">
+          <p v-for="p in resume.perspective.paragraphs" :key="p">{{ p }}</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Selected work -->
     <section class="border-t border-cedar/40 bg-bark">
       <div class="mx-auto max-w-5xl px-5 py-16 md:py-20">
         <p class="text-sm font-medium text-marquee">Selected work</p>
-        <h2 class="mt-3 font-display font-extrabold uppercase text-4xl leading-none md:text-5xl">Stories from the work.</h2>
+        <h2 class="mt-3 font-display font-extrabold uppercase text-4xl leading-none md:text-5xl">Problems I've solved.</h2>
         <div class="mt-10 space-y-10">
           <article v-for="h in resume.highlights" :key="h.title" class="border-t border-cedar/50 pt-7">
             <h3 class="max-w-3xl font-display font-extrabold uppercase text-3xl leading-none md:text-4xl">{{ h.title }}</h3>
@@ -48,17 +59,6 @@ import resume from '~/data/resume.json'
               <li v-for="pt in h.points" :key="pt">{{ pt }}</li>
             </ul>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Perspective -->
-    <section id="perspective" class="scroll-mt-16 border-t border-line/60 bg-film">
-      <div class="mx-auto max-w-3xl px-5 py-16 md:py-20">
-        <p class="text-sm font-medium text-marquee">{{ resume.perspective.label }}</p>
-        <h2 class="mt-3 font-display font-extrabold uppercase text-4xl leading-none md:text-5xl">{{ resume.perspective.title }}</h2>
-        <div class="mt-8 space-y-5 text-lg leading-relaxed text-paper/85 md:text-xl">
-          <p v-for="p in resume.perspective.paragraphs" :key="p">{{ p }}</p>
         </div>
       </div>
     </section>

@@ -69,10 +69,11 @@ story += section_head("Summary")
 story.append(p(" ".join(data["summary"])))
 
 story += section_head("Selected work")
-for h in data["highlights"]:
+# The same stories as the site's card deck; the ones marked onResume go on the PDF.
+for h in [s for s in data["stories"] if s.get("onResume")]:
     story.append(role_line(escape(h["title"]), ""))
-    story.append(p(h["role"], ParagraphStyle("hrole", base, textColor=MUTED)))
-    story.append(bullets(h["points"]))
+    story.append(p(h["where"], ParagraphStyle("hrole", base, textColor=MUTED)))
+    story.append(bullets(h["did"] + [h["result"]]))
 
 story += section_head("Experience")
 for job in data["jobs"]:
@@ -90,11 +91,11 @@ for s in data["skills"]:
     story.append(Paragraph(f'<b>{escape(s["group"])}:</b> {escape(", ".join(s["items"]))}', ParagraphStyle("skill", base, spaceAfter=2)))
 
 story += section_head("Education and certifications")
-story.append(p(" | ".join(data["education"][:2])))
-story.append(p(" | ".join(data["education"][2:])))
+edu = [f'{e["name"]}, {e["detail"]}' for e in data["education"]]
+story.append(p(" | ".join(edu)))
 
 doc = SimpleDocTemplate(
-    str(out), pagesize=letter, leftMargin=0.6 * inch, rightMargin=0.6 * inch, topMargin=0.4 * inch, bottomMargin=0.4 * inch,
+    str(out), pagesize=letter, leftMargin=0.6 * inch, rightMargin=0.6 * inch, topMargin=0.35 * inch, bottomMargin=0.3 * inch,
     title="Tyler Parker Resume", author="Tyler Parker", subject="Resume", creator="tylerparkerdev.com",
 )
 doc.build(story)

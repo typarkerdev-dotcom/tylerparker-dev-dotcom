@@ -9,42 +9,11 @@
     "I've worked every side of a software team: business analyst, data integration specialist, QA engineer, software engineer and Scrum Master.",
     "I turn what stakeholders need into clear backlog items, user stories and acceptance criteria, then help engineering and QA see them through. I bring years of insurance and Medicare plan data work from Via Benefits, I'm proficient in Figma, and I use AI design and coding tools hands-on."
   ],
-  "highlights": [
-    {
-      "title": "Rebuilding a bank's customer service suite in Angular",
-      "role": "Software Engineer, Hero Devs",
-      "points": [
-        "Rebuilt a bank's internal customer service suite (about 36 forms, data tables and a telephony integration) from legacy .NET to Angular.",
-        "Worked through the legacy .NET code, shadowed the agents who used it and queried app usage data to learn how they actually used it.",
-        "Balanced call times, performance and strict functional parity, and documented how the legacy system worked and what it depended on so project managers could plan the roadmap to delivery."
-      ]
-    },
-    {
-      "title": "Migrating an enterprise partner suite while running Scrum",
-      "role": "Software Engineer and Scrum Master, Hero Devs",
-      "points": [
-        "Migrated an enterprise partner administration suite for financing requests and invoices to Angular, to strict performance and structural specifications.",
-        "Acted as Scrum Master for the team: ran standups, backlog grooming, sprint planning and retros, tracked progress, and kept Jira ticket hygiene in order."
-      ]
-    },
-    {
-      "title": "Replacing a discontinued CMS data feed for Medicare plan carriers",
-      "role": "Business Analyst, Willis Towers Watson (Via Benefits)",
-      "points": [
-        "Led discovery when CMS stopped sending the plan benefit reports behind customer-facing Medicare plan listings. Worked with carriers on the data they had and with engineering on what it could build.",
-        "Normalized prior-year data with SQL and recommended one standard intake form over manual review, so carriers now sign off on their own plan data.",
-        "Kept the dev team, carrier account managers and department heads aligned through thorough documentation. 34 of 40 carriers went live on the first day of enrollment."
-      ]
-    }
-  ],
   "perspective": {
     "label": "Perspective",
-    "title": "Why range matters now.",
-    "paragraphs": [
-      "AI tools have made it faster than ever to write code, mock up a screen or draft a spec. What they haven't made easier is deciding what's worth building, and making sure the pieces fit together once they're built.",
-      "When one person can go from a user interview to a Figma design to working code, the hard part shifts. It's less about any single step and more about the handoffs between them: the requirement that got lost in translation, the design that didn't account for the data, the feature that passed its tests but missed the point.",
-      "That's where I've spent my career. I've sat with the people who use the software, written the requirements, tested the result and shipped the code. AI makes each of those steps quicker. Having done all of them is what lets me keep a product cohesive from the first conversation to the release."
-    ]
+    "title": "Why range matters now",
+    "quote": "AI makes the code, the mockup and the spec faster. Deciding what to build, and keeping the pieces in line, is still the hard part.",
+    "body": "The trouble usually lives in the handoffs: requirements that get lost, designs that ignore the data, features that pass their tests and still miss the goal. I've done each of those jobs, so I can keep a product whole from the first conversation to release."
   },
   "jobs": [
     {
@@ -55,7 +24,9 @@
         "Rebuilt a bank's internal customer service suite from .NET to Angular, working from agent shadowing and app usage data (see Selected work).",
         "Migrated an enterprise partner administration suite to Angular and acted as Scrum Master for the team."
       ],
-      "coveredBySelectedWork": true
+      "coveredBySelectedWork": true,
+      "summary": "Rebuilt a bank's customer service suite and migrated an enterprise partner suite to Angular, serving as Scrum Master on the second.",
+      "orgShort": "Hero Devs"
     },
     {
       "role": "QA Engineer",
@@ -63,7 +34,9 @@
       "years": "2022 to 2023",
       "points": [
         "Wrote test strategy and test cases from requirements, secured stakeholder sign-off before testing began, and built end-to-end tests in Cypress."
-      ]
+      ],
+      "summary": "Wrote test strategy and cases from requirements, got stakeholder sign-off and built end-to-end tests in Cypress.",
+      "orgShort": "Hero Devs"
     },
     {
       "role": "Data Integration Specialist",
@@ -71,7 +44,9 @@
       "years": "2019 to 2021",
       "points": [
         "Served as the domain expert between internal development teams and insurance carrier partners, gathering integration requirements and transforming customer data for carrier delivery."
-      ]
+      ],
+      "summary": "The domain expert between internal teams and insurance carriers: gathered integration requirements and transformed customer data.",
+      "orgShort": "Via Benefits"
     },
     {
       "role": "Business Analyst",
@@ -80,7 +55,9 @@
       "points": [
         "Led discovery and requirements for replacing the discontinued CMS plan benefit reports (see Selected work).",
         "Gathered requirements alongside project managers, analyzed risks and recommended improvements. Worked on two company-wide implementations that kept Annual Enrollment data deployment on schedule."
-      ]
+      ],
+      "summary": "Led discovery for the CMS replacement, gathered requirements with project managers and supported two company-wide Annual Enrollment implementations.",
+      "orgShort": "Via Benefits"
     }
   ],
   "current": "Building a product portfolio: two original movie apps taken end to end, from user discovery to Figma designs, a Vue and Nuxt build, and deployment on Vercel.",
@@ -88,7 +65,7 @@
     {
       "group": "Product",
       "items": [
-        "Backlog ownership and prioritization",
+        "Backlog ownership",
         "Requirements",
         "User stories and acceptance criteria",
         "Roadmaps",
@@ -103,7 +80,7 @@
         "Angular",
         "TypeScript",
         "React",
-        ".NET (legacy migration)",
+        "Legacy .NET migration",
         "Git and GitHub",
         "Cypress",
         "AI coding tools"
@@ -123,9 +100,109 @@
     }
   ],
   "education": [
-    "Full Stack JavaScript, VSchool, 2021",
-    "Full Stack Ruby on Rails, Devpoint Labs, 2015",
-    "AS Degree, Salt Lake Community College, 2014",
-    "Microsoft MTA: Database Fundamentals (certification)"
+    {
+      "name": "Full Stack JavaScript",
+      "detail": "VSchool, 2021"
+    },
+    {
+      "name": "Full Stack Ruby on Rails",
+      "detail": "Devpoint Labs, 2015"
+    },
+    {
+      "name": "AS Degree",
+      "detail": "Salt Lake Community College, 2014"
+    },
+    {
+      "name": "Microsoft MTA",
+      "detail": "Database Fundamentals"
+    }
+  ],
+  "hats": [
+    "Product",
+    "QA",
+    "Engineering"
+  ],
+  "workIntro": "Each story shows the problem, what I did and how it ended. Tap a card to send it to the back of the deck.",
+  "stories": [
+    {
+      "tags": [
+        "Engineering",
+        "Product",
+        "QA"
+      ],
+      "title": "Rebuilding a bank's customer service suite in Angular",
+      "where": "Software Engineer, Hero Devs",
+      "onResume": true,
+      "problem": "A bank's internal customer service suite ran on legacy .NET. It held about 36 forms, data tables and a telephony integration, and agents worked in it while on calls with customers, so call times couldn't slip.",
+      "did": [
+        "Worked through the legacy .NET code to learn what each screen really did.",
+        "Shadowed the agents who used it and queried app usage data, so the rebuild followed how they actually worked, not just what the old code said.",
+        "Balanced call times, performance and strict functional parity in every decision."
+      ],
+      "result": "Rebuilt the suite in Angular, and documented how the old system worked and what it depended on so project managers could plan the roadmap to delivery."
+    },
+    {
+      "tags": [
+        "Engineering",
+        "Product"
+      ],
+      "title": "Migrating an enterprise partner suite while running Scrum",
+      "where": "Software Engineer and Scrum Master, Hero Devs",
+      "onResume": true,
+      "problem": "An enterprise partner administration suite for financing requests and invoices had to move to Angular, under strict performance and structural specifications.",
+      "did": [
+        "Built the migration as an engineer on the team.",
+        "Served as Scrum Master at the same time: ran standups, backlog grooming, sprint planning and retros.",
+        "Tracked progress and kept Jira ticket hygiene in order, so the backlog always showed where the work really stood."
+      ],
+      "result": "Carried the engineering and the team's process side by side, writing the code and keeping the sprint on track."
+    },
+    {
+      "tags": [
+        "Product",
+        "Data"
+      ],
+      "title": "Replacing a discontinued CMS data feed for Medicare plan carriers",
+      "where": "Business Analyst, Via Benefits",
+      "onResume": true,
+      "problem": "CMS gave eight months' notice that it would stop sending the uniform plan benefit reports behind the company's customer-facing Medicare plan listings. More than 40 insurance carriers' plans depended on that feed.",
+      "did": [
+        "Led discovery with carriers on what data they had and in what formats, and with engineering on what it could build.",
+        "Queried prior-year benefit data with SQL to normalize the different formats.",
+        "Weighed having internal analysts comb carrier reports by hand, which meant slower work, more errors and constant upkeep, against one standard intake form. Recommended the form, so carriers sign off on their own plan data.",
+        "Presented findings to department heads and kept the dev team, carrier account managers and leadership aligned through thorough documentation."
+      ],
+      "result": "34 of 40 carriers went live on the first day of enrollment.",
+      "learned": "What I took from it: write notes, ask questions and restate concerns, so no stakeholder works from the wrong picture."
+    },
+    {
+      "tags": [
+        "Product",
+        "Data"
+      ],
+      "title": "Bridging carriers and developers on data integrations",
+      "where": "Data Integration Specialist, Via Benefits",
+      "problem": "Customer data had to reach insurance carrier partners in the shape each one needed, and the development teams needed someone who understood both sides.",
+      "did": [
+        "Served as the domain expert between internal development teams and carrier partners.",
+        "Gathered integration requirements from carriers and turned them into work the developers could build.",
+        "Transformed customer data for delivery to carriers."
+      ],
+      "result": "Kept carrier integrations understood on both sides of the handoff."
+    },
+    {
+      "tags": [
+        "QA"
+      ],
+      "title": "Turning requirements into end-to-end tests",
+      "where": "QA Engineer, Hero Devs",
+      "problem": "Features needed proof that they did what the requirements said, and everyone needed to agree on what passing meant before testing started.",
+      "did": [
+        "Wrote the test strategy and test cases straight from the requirements.",
+        "Got stakeholder sign-off on them before testing began.",
+        "Built the end-to-end tests in Cypress."
+      ],
+      "result": "Testing started from cases everyone had already agreed to, with end-to-end coverage in Cypress."
+    }
   ]
 }

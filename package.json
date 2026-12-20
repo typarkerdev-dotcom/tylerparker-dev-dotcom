@@ -11,9 +11,7 @@
     "resume-pdf": "python3 scripts/make_resume_pdf.py"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.5",
     "nuxt": "^4.7.1",
-    "tailwindcss": "^4.3.5",
     "vue": "^3.5.47",
     "vue-router": "^5.7.5"
   }

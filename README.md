@@ -1,6 +1,6 @@
 # tylerparkerdev.com
 
-Resume and contact site for Tyler Parker. Nuxt 4 (Vue) and Tailwind CSS v4, generated as a static page that ships no JavaScript.
+Resume and contact site for Tyler Parker. Nuxt 4 (Vue) and plain CSS, generated as a static page. The only JavaScript is `public/deck.js`, the small script behind the "Problems I've solved" card deck.
 
 - `npm install`
 - `npm run dev` to work locally

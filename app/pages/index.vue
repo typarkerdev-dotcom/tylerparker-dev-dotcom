@@ -50,8 +50,8 @@ useHead({ script: [{ src: '/deck.js', defer: true, tagPosition: 'bodyClose' }] }
             </g>
             <path d="M40 380 C120 360 140 320 200 300 S300 250 330 210 S390 160 420 140" fill="none" stroke="#d9ec9f" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" />
             <g font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#fff">
-              <circle cx="60" cy="375" r="7" fill="#d9ec9f" /><text x="74" y="380">Discovery</text>
-              <circle cx="200" cy="300" r="7" fill="#d9ec9f" /><text x="214" y="305">Design</text>
+              <circle cx="60" cy="375" r="7" fill="#d9ec9f" /><text x="22" y="344">Discovery</text>
+              <circle cx="200" cy="300" r="7" fill="#d9ec9f" /><text x="212" y="328">Design</text>
               <circle cx="330" cy="210" r="7" fill="#d9ec9f" /><text x="250" y="200">Build</text>
               <circle cx="420" cy="140" r="7" fill="#d9ec9f" /><text x="402" y="112">Ship</text>
             </g>

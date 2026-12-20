@@ -53,7 +53,7 @@ import resume from '~/data/resume.json'
     <!-- Selected work -->
     <section class="relative overflow-hidden border-t border-cedar/40 bg-bark">
       <SideDecor side="left" wide><DecorTrunkOwl /></SideDecor>
-      <SideDecor side="right" wide><DecorNeedles /></SideDecor>
+      <SideDecor side="right" wide><DecorSunShower /></SideDecor>
       <div class="relative z-10 mx-auto max-w-5xl px-5 py-16 md:py-20">
         <p class="text-sm font-medium text-marquee">Selected work</p>
         <h2 class="reveal mt-3 font-display font-extrabold uppercase text-4xl leading-none md:text-5xl">Problems I've solved.</h2>

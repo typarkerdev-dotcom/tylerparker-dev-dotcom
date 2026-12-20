@@ -29,7 +29,7 @@ import resume from '~/data/resume.json'
           </div>
         </div>
         <figure class="no-print mx-auto w-56 sm:w-64 md:w-full md:max-w-xs">
-          <img src="/tyler.webp" alt="Tyler Parker smiling, wearing a red flannel shirt" width="560" height="700"
+          <img src="/tyler.webp" alt="Tyler Parker smiling, wearing a red flannel shirt" width="400" height="500"
             fetchpriority="high" decoding="async" class="block h-auto w-full select-none" draggable="false" />
         </figure>
       </div>

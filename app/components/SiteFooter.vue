@@ -10,8 +10,9 @@ import resume from '~/data/resume.json'
         <h2 class="mt-3 font-display font-extrabold uppercase text-4xl leading-tight md:text-5xl">
           Building something people love? <span class="text-ember/70">Let's talk.</span>
         </h2>
+        <div class="mt-8"><ContactForm /></div>
       </div>
-      <ul class="flex flex-col justify-end gap-3 text-lg">
+      <ul class="flex flex-col justify-end gap-3 text-lg md:pb-1">
         <li><a :href="`mailto:${resume.email}`" class="underline decoration-line underline-offset-4 hover:decoration-marquee">{{ resume.email }}</a></li>
         <li><a :href="resume.linkedin" target="_blank" rel="noopener" class="underline decoration-line underline-offset-4 hover:decoration-marquee">LinkedIn</a></li>
         <li><a href="/Tyler_Parker_Resume.pdf" download class="underline decoration-line underline-offset-4 hover:decoration-marquee">Download my resume (PDF)</a></li>

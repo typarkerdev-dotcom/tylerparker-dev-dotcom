@@ -1,0 +1,71 @@
+{
+  "name": "Tyler Parker",
+  "headline": "Product builder: product management, QA and software engineering",
+  "location": "Portland, Oregon",
+  "email": "typarkerdev@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/tylerparkerdev/",
+  "linkedinLabel": "linkedin.com/in/tylerparkerdev",
+  "summary": [
+    "I've worked every side of a software team: business analyst, data integration specialist, QA engineer, software engineer and Scrum Master.",
+    "I turn what stakeholders need into clear backlog items, user stories and acceptance criteria, then help engineering and QA see them through. I bring years of insurance and Medicare plan data work from Via Benefits, I'm proficient in Figma, and I use AI design and coding tools hands-on."
+  ],
+  "highlight": {
+    "title": "Replacing a discontinued CMS data feed for Medicare plan carriers",
+    "role": "Business Analyst, Willis Towers Watson (Via Benefits)",
+    "points": [
+      "Led discovery when CMS stopped sending the plan benefit reports behind customer-facing Medicare plan listings. Worked with carriers on the data they had and with engineering on what it could build.",
+      "Normalized prior-year data with SQL and recommended one standard intake form over manual review, so carriers now sign off on their own plan data.",
+      "Kept the dev team, carrier account managers and department heads aligned through thorough documentation. 34 of 40 carriers went live on the first day of enrollment."
+    ]
+  },
+  "jobs": [
+    {
+      "role": "Software Engineer",
+      "org": "Hero Devs",
+      "years": "2023 to 2026",
+      "points": [
+        "Rebuilt a bank's internal customer service suite (about 36 forms, data tables and a telephony integration) from .NET to Angular. Shadowed the agents who used it and queried app usage data, then balanced call times, performance and strict functional parity.",
+        "Migrated an enterprise partner administration suite for financing requests and invoices to Angular, to strict performance and structural specifications.",
+        "Acted as Scrum Master: ran standups, backlog grooming, sprint planning and retros, and kept Jira ticket hygiene in order.",
+        "Documented how a legacy banking system worked and what it depended on, so project managers could plan the roadmap to delivery."
+      ]
+    },
+    {
+      "role": "QA Engineer",
+      "org": "Hero Devs",
+      "years": "2022 to 2023",
+      "points": [
+        "Wrote test strategy and test cases from requirements, secured stakeholder sign-off before testing began, and built end-to-end tests in Cypress."
+      ]
+    },
+    {
+      "role": "Data Integration Specialist",
+      "org": "Willis Towers Watson (Via Benefits)",
+      "years": "2019 to 2021",
+      "points": [
+        "Served as the domain expert between internal development teams and insurance carrier partners, gathering integration requirements and transforming customer data for carrier delivery."
+      ]
+    },
+    {
+      "role": "Business Analyst",
+      "org": "Willis Towers Watson (Via Benefits)",
+      "years": "2016 to 2018",
+      "points": [
+        "Led discovery and requirements for replacing the discontinued CMS plan benefit reports (see above).",
+        "Gathered requirements alongside project managers, analyzed risks and recommended improvements. Worked on two company-wide implementations that kept Annual Enrollment data deployment on schedule."
+      ]
+    }
+  ],
+  "current": "Building a product portfolio: two original movie apps taken end to end, from user discovery to Figma designs, a Vue and Nuxt build, and deployment on Vercel.",
+  "skills": [
+    { "group": "Product", "items": ["Backlog ownership and prioritization", "Requirements", "User stories and acceptance criteria", "Roadmaps", "User research", "Stakeholder alignment", "Agile and Scrum"] },
+    { "group": "Engineering", "items": ["Angular", "TypeScript", "React", ".NET (legacy migration)", "Git and GitHub", "Cypress", "AI coding tools"] },
+    { "group": "Data and design", "items": ["SQL Server", "PostgreSQL", "Data analysis and ETL", "Figma", "Jira", "Confluence", "Notion"] }
+  ],
+  "education": [
+    "Full Stack JavaScript, VSchool, 2021",
+    "Full Stack Ruby on Rails, Devpoint Labs, 2015",
+    "AS Degree, Salt Lake Community College, 2014",
+    "Microsoft MTA: Database Fundamentals (certification)"
+  ]
+}

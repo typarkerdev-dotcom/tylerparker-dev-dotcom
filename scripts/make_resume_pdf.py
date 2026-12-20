@@ -22,11 +22,11 @@ ACCENT = HexColor("#c43d1f")
 INK = HexColor("#1b1b1b")
 MUTED = HexColor("#555555")
 
-base = ParagraphStyle("base", fontName="Helvetica", fontSize=9.2, leading=11.6, textColor=INK)
+base = ParagraphStyle("base", fontName="Helvetica", fontSize=9.2, leading=11.2, textColor=INK)
 name = ParagraphStyle("name", base, fontName="Helvetica-Bold", fontSize=20, leading=23, alignment=TA_CENTER)
 headline = ParagraphStyle("headline", base, fontSize=10.5, leading=14, alignment=TA_CENTER, textColor=MUTED)
 contact = ParagraphStyle("contact", base, alignment=TA_CENTER, spaceAfter=2)
-section = ParagraphStyle("section", base, fontName="Helvetica-Bold", fontSize=10.5, leading=13, textColor=ACCENT, spaceBefore=7, spaceAfter=2)
+section = ParagraphStyle("section", base, fontName="Helvetica-Bold", fontSize=10.5, leading=13, textColor=ACCENT, spaceBefore=6, spaceAfter=2)
 role = ParagraphStyle("role", base, fontName="Helvetica-Bold", fontSize=10, leading=13, spaceBefore=5)
 years = ParagraphStyle("years", role, fontName="Helvetica", textColor=MUTED, alignment=2)
 bullet = ParagraphStyle("bullet", base)
@@ -68,16 +68,19 @@ story = [
 story += section_head("Summary")
 story.append(p(" ".join(data["summary"])))
 
-h = data["highlight"]
 story += section_head("Selected work")
-story.append(role_line(escape(h["title"]), ""))
-story.append(p(h["role"], ParagraphStyle("hrole", base, textColor=MUTED)))
-story.append(bullets(h["points"]))
+for h in data["highlights"]:
+    story.append(role_line(escape(h["title"]), ""))
+    story.append(p(h["role"], ParagraphStyle("hrole", base, textColor=MUTED)))
+    story.append(bullets(h["points"]))
 
 story += section_head("Experience")
 for job in data["jobs"]:
     story.append(role_line(f'{escape(job["role"])} <font name="Helvetica" color="#555555">| {escape(job["org"])}</font>', job["years"].replace(" to ", " - ")))
-    story.append(bullets(job["points"]))
+    # Points that only point back to Selected work are left out of the PDF to keep it to one page.
+    pts = [] if job.get("coveredBySelectedWork") else [pt for pt in job["points"] if "(see Selected work)" not in pt]
+    if pts:
+        story.append(bullets(pts))
 
 story += section_head("Current project")
 story.append(p(data["current"]))
@@ -87,11 +90,11 @@ for s in data["skills"]:
     story.append(Paragraph(f'<b>{escape(s["group"])}:</b> {escape(", ".join(s["items"]))}', ParagraphStyle("skill", base, spaceAfter=2)))
 
 story += section_head("Education and certifications")
-for e in data["education"]:
-    story.append(p(e, ParagraphStyle("edu", base, spaceAfter=1)))
+story.append(p(" | ".join(data["education"][:2])))
+story.append(p(" | ".join(data["education"][2:])))
 
 doc = SimpleDocTemplate(
-    str(out), pagesize=letter, leftMargin=0.6 * inch, rightMargin=0.6 * inch, topMargin=0.45 * inch, bottomMargin=0.45 * inch,
+    str(out), pagesize=letter, leftMargin=0.6 * inch, rightMargin=0.6 * inch, topMargin=0.4 * inch, bottomMargin=0.4 * inch,
     title="Tyler Parker Resume", author="Tyler Parker", subject="Resume", creator="tylerparkerdev.com",
 )
 doc.build(story)

@@ -39,11 +39,16 @@ import resume from '~/data/resume.json'
     <section class="border-t border-cedar/40 bg-bark">
       <div class="mx-auto max-w-5xl px-5 py-16 md:py-20">
         <p class="text-sm font-medium text-marquee">Selected work</p>
-        <h2 class="mt-3 max-w-3xl font-display font-extrabold uppercase text-4xl leading-none md:text-5xl">{{ resume.highlight.title }}</h2>
-        <p class="mt-3 text-ember/80">{{ resume.highlight.role }}</p>
-        <ul class="mt-6 max-w-3xl list-disc space-y-3 pl-5 text-lg text-paper/85 marker:text-marquee">
-          <li v-for="pt in resume.highlight.points" :key="pt">{{ pt }}</li>
-        </ul>
+        <h2 class="mt-3 font-display font-extrabold uppercase text-4xl leading-none md:text-5xl">Stories from the work.</h2>
+        <div class="mt-10 space-y-10">
+          <article v-for="h in resume.highlights" :key="h.title" class="border-t border-cedar/50 pt-7">
+            <h3 class="max-w-3xl font-display font-extrabold uppercase text-3xl leading-none md:text-4xl">{{ h.title }}</h3>
+            <p class="mt-2 text-ember/80">{{ h.role }}</p>
+            <ul class="mt-4 max-w-3xl list-disc space-y-2.5 pl-5 text-lg text-paper/85 marker:text-marquee">
+              <li v-for="pt in h.points" :key="pt">{{ pt }}</li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 

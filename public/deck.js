@@ -42,6 +42,8 @@
     if (e.key === 'ArrowRight') { e.preventDefault(); next() } else if (e.key === 'ArrowLeft') { e.preventDefault(); prev() }
   })
   all.forEach(c => c.addEventListener('click', () => { if (swiped) { swiped = false; return } if (c === deck[0]) next() }))
+  // The tipping nudge on the top card runs twice, and stops for good once the cursor reaches the deck
+  wrap.addEventListener('mouseenter', () => wrap.classList.add('calm'), { once: true })
   layout(); wrap.classList.add('ready')
   // Cards drop in one at a time the first time the deck scrolls into view
   if (!reduce && 'IntersectionObserver' in window) {

@@ -70,7 +70,7 @@ a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, 
 
 /* Problems I've solved: a stacked deck of story cards */
 .work { background: var(--card); }
-.cards { display: grid; max-width: 900px; margin-top: 28px; padding-bottom: 52px; perspective: 1200px; }
+.cards { display: grid; position: relative; margin-top: 28px; padding-bottom: 52px; perspective: 1200px; }
 .card {
   grid-area: 1 / 1; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; font-size: 15.5px;
   display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 14px 32px; align-items: start;
@@ -83,6 +83,8 @@ a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, 
 .card[data-depth="0"]:hover { translate: 0 -5px; }
 .card[data-depth=hidden] { opacity: 0; pointer-events: none; }
 .card:not([data-depth="0"]) { pointer-events: none; }
+/* Only the top card sets the deck's height; the cards behind it match its size, so short stories don't leave empty space */
+.card:not([data-depth="0"]) { position: absolute; inset: 0; overflow: hidden; }
 .card:not([data-depth="0"]) > * { opacity: 0; transition: opacity .3s; }
 .card[data-depth="0"] > * { opacity: 1; transition: opacity .3s .15s; }
 .card.out { transform: translate(108%, -20px) rotate(8deg) !important; opacity: 0; transition: transform .38s ease-in, opacity .38s ease-in; }
@@ -100,7 +102,7 @@ a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, 
 .tags { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
 .tag { font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--lime); color: #16201c; }
 .where { font-size: 14px; color: var(--mute); margin: -6px 0 0; }
-.deckbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 8px; max-width: 900px; }
+.deckbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
 .deckbar button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--fir); background: var(--fir); color: #fff; font: 600 15px Inter, sans-serif; cursor: pointer; }
 .deckbar .ghost { background: transparent; color: var(--ink); border-color: var(--line); min-width: 44px; padding: 0 14px; }
 .pos { font: 600 15px Inter, sans-serif; color: var(--mute); font-variant-numeric: tabular-nums; }
@@ -190,7 +192,7 @@ a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, 
 }
 @media print {
   .cards { display: block; padding: 0; }
-  .card { transform: none !important; opacity: 1 !important; margin-bottom: 16px; break-inside: avoid; box-shadow: none; }
+  .card { position: static !important; transform: none !important; opacity: 1 !important; margin-bottom: 16px; break-inside: avoid; box-shadow: none; }
   .card > * { opacity: 1 !important; }
   .card::after { display: none !important; }
 }

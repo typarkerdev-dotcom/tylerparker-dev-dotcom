@@ -17,16 +17,12 @@ useHead({ script: [{ src: '/deck.js', defer: true, tagPosition: 'bodyClose' }] }
         <div>
           <h1>{{ resume.name }}</h1>
           <p class="role">{{ resume.headline }}</p>
-          <p v-for="p in resume.summary" :key="p" class="sum">{{ p }}</p>
+          <p v-for="p in resume.intro" :key="p" class="sum">{{ p }}</p>
           <div class="cta">
             <a class="btn solid" :href="`mailto:${resume.email}`">Email me</a>
             <a class="btn" :href="resume.linkedin" target="_blank" rel="noopener">LinkedIn</a>
             <a class="btn" href="/Tyler_Parker_Resume.pdf" download>Resume</a>
           </div>
-          <ul class="hats">
-            <li v-for="h in resume.hats" :key="h" class="hat">{{ h }}</li>
-            <li class="hat">{{ resume.location }}</li>
-          </ul>
         </div>
         <div class="art">
           <svg class="ridge" viewBox="0 0 480 400" role="img" aria-label="A pine ridge at dawn with a trail climbing from discovery to ship">
@@ -117,7 +113,7 @@ useHead({ script: [{ src: '/deck.js', defer: true, tagPosition: 'bodyClose' }] }
             <div class="yrs">{{ j.years }}</div>
             <div>
               <h3>{{ j.role }} <span>{{ j.orgShort }}</span></h3>
-              <p>{{ j.summary }}</p>
+              <p v-if="j.summary">{{ j.summary }}</p>
             </div>
           </div>
         </div>

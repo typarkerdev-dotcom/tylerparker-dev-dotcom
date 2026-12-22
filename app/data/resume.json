@@ -9,6 +9,9 @@
     "I've worked every side of a software team: business analyst, data integration specialist, QA engineer, software engineer and Scrum Master.",
     "I turn what stakeholders need into clear backlog items, user stories and acceptance criteria, then help engineering and QA see them through. I bring years of insurance and Medicare plan data work from Via Benefits, I'm proficient in Figma, and I use AI design and coding tools hands-on."
   ],
+  "intro": [
+    "I turn what stakeholders need into clear backlog items, user stories and acceptance criteria, then help engineering and QA see them through."
+  ],
   "perspective": {
     "label": "Perspective",
     "title": "Why range matters now",
@@ -25,7 +28,6 @@
         "Migrated an enterprise partner administration suite to Angular and acted as Scrum Master for the team."
       ],
       "coveredBySelectedWork": true,
-      "summary": "Rebuilt a bank's customer service suite and migrated an enterprise partner suite to Angular, serving as Scrum Master on the second.",
       "orgShort": "Hero Devs"
     },
     {
@@ -35,7 +37,6 @@
       "points": [
         "Wrote test strategy and test cases from requirements, secured stakeholder sign-off before testing began, and built end-to-end tests in Cypress."
       ],
-      "summary": "Wrote test strategy and cases from requirements, got stakeholder sign-off and built end-to-end tests in Cypress.",
       "orgShort": "Hero Devs"
     },
     {
@@ -45,7 +46,6 @@
       "points": [
         "Served as the domain expert between internal development teams and insurance carrier partners, gathering integration requirements and transforming customer data for carrier delivery."
       ],
-      "summary": "The domain expert between internal teams and insurance carriers: gathered integration requirements and transformed customer data.",
       "orgShort": "Via Benefits"
     },
     {
@@ -56,7 +56,7 @@
         "Led discovery and requirements for replacing the discontinued CMS plan benefit reports (see Selected work).",
         "Gathered requirements alongside project managers, analyzed risks and recommended improvements. Worked on two company-wide implementations that kept Annual Enrollment data deployment on schedule."
       ],
-      "summary": "Led discovery for the CMS replacement, gathered requirements with project managers and supported two company-wide Annual Enrollment implementations.",
+      "summary": "Gathered requirements alongside project managers, analyzed risks and recommended improvements, and supported two company-wide Annual Enrollment implementations.",
       "orgShort": "Via Benefits"
     }
   ],
@@ -117,12 +117,7 @@
       "detail": "Database Fundamentals"
     }
   ],
-  "hats": [
-    "Product",
-    "QA",
-    "Engineering"
-  ],
-  "workIntro": "Each story shows the problem, what I did and how it ended. Tap a card to send it to the back of the deck.",
+  "workIntro": "Tap a card to send it to the back of the deck.",
   "stories": [
     {
       "tags": [
@@ -155,7 +150,7 @@
         "Served as Scrum Master at the same time: ran standups, backlog grooming, sprint planning and retros.",
         "Tracked progress and kept Jira ticket hygiene in order, so the backlog always showed where the work really stood."
       ],
-      "result": "Carried the engineering and the team's process side by side, writing the code and keeping the sprint on track."
+      "result": "Carried the engineering and the team's process side by side."
     },
     {
       "tags": [
@@ -202,7 +197,7 @@
         "Got stakeholder sign-off on them before testing began.",
         "Built the end-to-end tests in Cypress."
       ],
-      "result": "Testing started from cases everyone had already agreed to, with end-to-end coverage in Cypress."
+      "result": "Testing started from cases everyone had already agreed to."
     }
   ]
 }

@@ -50,7 +50,7 @@
     ocean: ['#8fc2ff', '#3b7dff', '#1d3fae'], mint: ['#9ff0d8', '#1fbf97', '#0b7258'],
     tangerine: ['#ffc59a', '#ff7d3a', '#c2470f'], lilac: ['#d6c6ff', '#8f6bff', '#5232c4'], graphite: ['#b4bac4', '#5b626e', '#2a2f37']
   }
-  const set = { tool: 'grab', color: 'ocean', soft: 0.55, wobble: 0.5, damp: 0.35, slow: false, paused: false, mesh: false }
+  const set = { tool: 'grab', color: 'ocean', soft: 0.68, wobble: 0.6, damp: 0.3, slow: false, paused: false, mesh: false }
 
   // ---------- Layout ----------
   let W = 0, H = 0, S = 400, dpr = 1, homeX = 0, floorY = 0, rightWall = 0, stacked = false
@@ -118,6 +118,15 @@
     g.fillStyle = 'rgba(255,255,255,.5)'
     for (const [bx, by, br] of [[TW - 70, 46, 7], [TW - 48, 70, 4], [56, TS + TD - 24, 5], [TW - 90, TS + 60, 4]]) { g.beginPath(); g.arc(bx, by, br, 0, 7); g.fill() }
     rr(g, 26, TS + 20, TW - 52, 10, 5); g.fillStyle = 'rgba(255,255,255,.22)'; g.fill()
+    // soft inner glow along the lid edge, like light passing through jelly
+    g.lineWidth = 14; g.strokeStyle = 'rgba(255,255,255,.16)'; rr(g, 9, 9, TW - 18, TS - 4, 28); g.stroke()
+    // bright rim along the top edge and a specular blob
+    g.lineWidth = 5; g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,.75)'
+    g.beginPath(); g.moveTo(40, 9); g.lineTo(TW * .45, 9); g.stroke()
+    g.beginPath(); g.moveTo(9, 40); g.lineTo(9, TS * .4); g.stroke()
+    g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.ellipse(TW - 60, 26, 26, 8, -.15, 0, 7); g.fill()
+    // jelly deck: a bright curved highlight across the front
+    g.lineWidth = 6; g.strokeStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.moveTo(60, TS + TD - 14); g.quadraticCurveTo(TW / 2, TS + TD - 26, TW - 60, TS + TD - 14); g.stroke()
     g.restore()
   }
 
@@ -161,7 +170,7 @@
     g.fillStyle = 'rgba(255,255,255,.92)'; g.beginPath(); g.arc(ax, ay - 7, 8, 0, 7); g.fill()
     g.beginPath(); g.ellipse(ax, ay + 14, 14, 9, 0, Math.PI, 0); g.fill()
     g.fillStyle = 'rgba(255,255,255,.6)'; g.font = font(600, 13)
-    const label = call === 'ringing' ? 'Incoming call' : call === 'live' ? 'Connected  ' + clock(now - callT0) : 'Missed call'
+    const label = call === 'ringing' ? 'Incoming call' : call === 'live' ? 'Connected  ' + clock(Math.max(0, now - callT0)) : 'Missed call'
     g.fillText(label, cx + 92, cy + 54)
     g.fillStyle = '#ffffff'; g.font = font(700, 20); g.fillText('Your next team', cx + 92, cy + 80)
     BTN.decline = BTN.accept = BTN.say = BTN.back = null
@@ -230,13 +239,15 @@
     let a00 = 0, a01 = 0, a10 = 0, a11 = 0
     for (let i = 0; i < N; i++) { const px = x[i] - cx, py = y[i] - cy, qxx = qx[i] * S, qyy = qy[i] * S; a00 += px * qxx; a01 += px * qyy; a10 += py * qxx; a11 += py * qyy }
     let th = Math.atan2(a10 - a01, a00 + a11); th *= grab.on ? 1 : 0.985
-    const co = Math.cos(th), si = Math.sin(th), GW = 0.35
+    const co = Math.cos(th), si = Math.sin(th), GW = 0.22
     for (let i = 0; i < N; i++) {
       const lgx = gx[i] / cnt[i], lgy = gy[i] / cnt[i]
       const ggx = co * qx[i] * S - si * qy[i] * S + cx, ggy = si * qx[i] * S + co * qy[i] * S + cy
       const tgx = lgx * (1 - GW) + ggx * GW, tgy = lgy * (1 - GW) + ggy * GW
       vx[i] += alpha * (tgx - x[i]) / dt; vy[i] += alpha * (tgy - y[i]) / dt
     }
+    // when it rests on the floor, it slides slowly back to its spot
+    if (!grab.on) { let lowY = -Infinity; for (let i = 0; i < N; i++) lowY = Math.max(lowY, y[i]); if (lowY > floorY - 2) { const pull = (homeX - cx) * 1.6 * dt; for (let i = 0; i < N; i++) vx[i] += pull } }
     // ringing buzz
     if (now < buzzUntil) { const s = Math.sin(simT * 2 * Math.PI * 24) * 70; for (let i = 0; i < COLS * 6; i++) vx[i] += s }
     // relative damping and viscosity
@@ -317,7 +328,7 @@
     ctx.globalCompositeOperation = 'destination-over'
     const h = Math.max(0, floorY - maxY), sw = (maxX - minX) * 0.55 * (1 - Math.min(h / 600, .6)), sc = (minX + maxX) / 2
     const sh = ctx.createRadialGradient(sc, floorY, 0, sc, floorY, sw)
-    sh.addColorStop(0, `rgba(20,24,40,${0.32 * (1 - Math.min(h / 500, .85))})`); sh.addColorStop(1, 'rgba(20,24,40,0)')
+    sh.addColorStop(0, `rgba(${hexRgb(COLORS[set.color][2])},${0.42 * (1 - Math.min(h / 500, .85))})`); sh.addColorStop(1, `rgba(${hexRgb(COLORS[set.color][2])},0)`)
     ctx.fillStyle = sh; ctx.save(); ctx.translate(sc, floorY); ctx.scale(1, .16); ctx.translate(-sc, -floorY); ctx.beginPath(); ctx.arc(sc, floorY, sw, 0, 7); ctx.fill(); ctx.restore()
     ctx.globalCompositeOperation = 'source-over'
     if (set.mesh) {

@@ -3,11 +3,19 @@ import resume from '~/data/resume.json'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 const stories = resume.stories
-const jobLine = (j: any) => j.summary || (j.coveredBySelectedWork ? '' : j.points?.[0] || '')
+const jobLine = (j: any) => j.summary || (j.points || []).map((t: string) => t.replace(/\s*\(see Selected work\)/, '')).join(' ')
 // Split the perspective into short beats, the way the page reads best
 const quoteBeats = resume.perspective.quote.split(/(?<=\.)\s+/)
 const bodyBeats = resume.perspective.body.split(/(?<=\.)\s+/)
 
+// Simple line icons drawn on each story card's jelly block
+const glyphs = [
+  'M14 26v-4a10 10 0 0 1 20 0v4M14 26h4v8h-4zM30 26h4v8h-4zM34 34c0 3-3 5-8 5',
+  'M10 12h8v24h-8zM20 12h8v14h-8zM30 12h8v19h-8z',
+  'M15 9h13l6 6v24H15zM28 9v6h6M19 22h11M19 27h11M19 32h7',
+  'M11 18h22l-5-5M37 30H15l5 5',
+  'M24 8a16 16 0 1 0 0 32 16 16 0 0 0 0-32zM17 24l5 5 9-10'
+]
 const swatches = [
   { id: 'ocean', label: 'Ocean' },
   { id: 'mint', label: 'Mint' },
@@ -23,9 +31,9 @@ const seats = [
   { color: 'graphite', role: 'Scrum Master' }
 ]
 const sliders = [
-  { id: 'jelly-soft', label: 'Softness', lo: 'firm', hi: 'squishy', value: 0.55 },
-  { id: 'jelly-wobble', label: 'Wobble', lo: 'tight', hi: 'wobbly', value: 0.5 },
-  { id: 'jelly-damp', label: 'Internal damping', lo: 'lively', hi: 'syrupy', value: 0.35 }
+  { id: 'jelly-soft', label: 'Softness', lo: 'firm', hi: 'squishy', value: 0.68 },
+  { id: 'jelly-wobble', label: 'Wobble', lo: 'tight', hi: 'wobbly', value: 0.6 },
+  { id: 'jelly-damp', label: 'Internal damping', lo: 'lively', hi: 'syrupy', value: 0.3 }
 ]
 
 useHead({ script: [{ src: '/jelly.js', defer: true, tagPosition: 'bodyClose' }] })
@@ -185,6 +193,7 @@ useHead({ script: [{ src: '/jelly.js', defer: true, tagPosition: 'bodyClose' }] 
           <article v-for="(s, i) in stories" :key="s.title" class="card">
             <div :class="['card-art', ['ocean', 'lilac', 'mint', 'tangerine', 'graphite'][i % 5]]" aria-hidden="true">
               <span class="num">{{ pad(i + 1) }}</span><span class="blob b1" /><span class="blob b2" />
+              <svg class="glyph" viewBox="0 0 48 48"><path :d="glyphs[i % glyphs.length]" /></svg>
             </div>
             <p class="ck">{{ s.tags.join(' · ') }}</p>
             <h3>{{ s.title }}</h3>
@@ -208,7 +217,8 @@ useHead({ script: [{ src: '/jelly.js', defer: true, tagPosition: 'bodyClose' }] 
             </div>
           </article>
           <article class="card">
-            <div class="card-art paperish" aria-hidden="true"><span class="num">PDF</span><span class="blob b1" /></div>
+            <div class="card-art paperish" aria-hidden="true"><span class="num">PDF</span><span class="blob b1" />
+              <svg class="glyph" viewBox="0 0 48 48"><path d="M24 10v20m-8-8 8 8 8-8M13 38h22" /></svg></div>
             <p class="ck">Resume</p>
             <h3>One page, every role</h3>
             <p class="cd">My roles, skills and education on a single page.</p>

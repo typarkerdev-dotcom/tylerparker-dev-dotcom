@@ -54,6 +54,8 @@ a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, 
 .art { position: relative; }
 .ridge { width: 100%; height: auto; display: block; }
 .ridge .star { fill: #fff; }
+/* the floating laptop */
+.scene .float, .scene .float-shadow { transform-box: fill-box; transform-origin: center; }
 .climber { offset-path: path('M40 380 C120 360 140 320 200 300 S300 250 330 210 S390 160 420 140'); offset-rotate: 0deg; offset-distance: 100%; }
 .climber text { font: 800 12px var(--head); fill: #fff; }
 /* One wave along the bottom of the hero, drawn as a repeating mask tile that slides sideways */
@@ -173,6 +175,13 @@ a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, 
   @keyframes birds { from { transform: translate(-80px, 20px) } to { transform: translate(520px, -30px) } }
   @keyframes flap { to { transform: scaleY(.45) } }
   @keyframes smoke { 0% { transform: translate(0, 0) scale(.6); opacity: .7 } 100% { transform: translate(6px, -26px) scale(1.4); opacity: 0 } }
+  .scene .float { animation: floaty 6s ease-in-out infinite alternate; }
+  .scene .float-shadow { animation: floatshadow 6s ease-in-out infinite alternate; }
+  .scene .ring-pulse { transform-box: fill-box; transform-origin: center; animation: ringpulse 2.4s ease-out infinite; }
+  .scene .ring-pulse.late { animation-delay: -1.2s; }
+  @keyframes floaty { from { transform: translateY(6px) rotate(-.6deg) } to { transform: translateY(-12px) rotate(.6deg) } }
+  @keyframes floatshadow { from { transform: scaleX(1); opacity: .55 } to { transform: scaleX(.82); opacity: .3 } }
+  @keyframes ringpulse { from { transform: scale(1); opacity: .9 } to { transform: scale(2.3); opacity: 0 } }
   .climber { animation: climb 9s ease-in-out infinite; }
   .climber .bob { animation: bob .45s ease-in-out infinite alternate; }
   @keyframes climb { 0% { offset-distance: 0% } 72% { offset-distance: 100% } 88% { offset-distance: 100%; opacity: 1 } 96% { offset-distance: 100%; opacity: 0 } 97% { offset-distance: 0%; opacity: 0 } 100% { offset-distance: 0%; opacity: 1 } }

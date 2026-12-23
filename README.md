@@ -1,6 +1,6 @@
 # tylerparkerdev.com
 
-Resume and contact site for Tyler Parker. Nuxt 4 (Vue) and plain CSS, generated as a static page. Two small scripts: `public/jelly.js` draws the squishy jelly laptop in the hero (a 2D canvas soft body with an incoming call on its screen), and `public/theme.js` handles the light and dark toggle. The story cards open with the browser's built-in popover, no script needed.
+Resume and contact site for Tyler Parker. Nuxt 4 (Vue) and plain CSS, generated as a static page. The only JavaScript is `public/deck.js`, the small script behind the "Problems I've solved" card deck.
 
 - `npm install`
 - `npm run dev` to work locally

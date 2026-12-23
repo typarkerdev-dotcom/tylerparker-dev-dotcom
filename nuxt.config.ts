@@ -11,7 +11,7 @@ export default defineNuxtConfig({
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: description },
-        { name: 'theme-color', content: '#0f3b2e' },
+        { name: 'theme-color', content: '#f4f2ed' },
         { property: 'og:title', content: 'Tyler Parker | Resume' },
         { property: 'og:description', content: description },
         { property: 'og:type', content: 'website' }
@@ -20,11 +20,13 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap' }
-      ]
+        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap' }
+      ],
+      script: [{ src: '/theme.js' }]
     }
   },
-  // The page ships as plain HTML and CSS. The only JavaScript is the small card-deck script in public/deck.js.
+  // The page ships as plain HTML and CSS plus two small scripts: public/theme.js (light or dark) and
+  // public/jelly.js (the hero laptop). The story cards open with the browser's built-in popover.
   routeRules: { '/': { noScripts: true } },
   nitro: { prerender: { crawlLinks: false, routes: ['/'] } }
 })

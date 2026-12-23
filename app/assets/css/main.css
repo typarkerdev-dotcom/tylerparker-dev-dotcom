@@ -70,7 +70,7 @@ a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, 
 
 /* Problems I've solved: a stacked deck of story cards */
 .work { background: var(--card); }
-.cards { display: grid; position: relative; margin-top: 28px; padding-bottom: 52px; perspective: 1200px; }
+.cards { display: grid; position: relative; isolation: isolate; margin-top: 28px; perspective: 1200px; }
 .card {
   grid-area: 1 / 1; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; font-size: 15.5px;
   display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 14px 32px; align-items: start;
@@ -99,10 +99,11 @@ a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, 
 .card ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .card .result { grid-column: 2; margin: 0; padding-top: 10px; border-top: 1px dashed var(--line); font-weight: 600; }
 .card .learned { grid-column: 2; font-size: 15px; color: var(--mute); margin: 0; }
-.tags { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
+.tags, .card .tags { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
 .tag { font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--lime); color: #16201c; }
 .where { font-size: 14px; color: var(--mute); margin: -6px 0 0; }
-.deckbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+/* The space under the deck lives here, not in .cards, so the cards behind the top one never reach the buttons */
+.deckbar { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 60px; }
 .deckbar button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--fir); background: var(--fir); color: #fff; font: 600 15px Inter, sans-serif; cursor: pointer; }
 .deckbar .ghost { background: transparent; color: var(--ink); border-color: var(--line); min-width: 44px; padding: 0 14px; }
 .pos { font: 600 15px Inter, sans-serif; color: var(--mute); font-variant-numeric: tabular-nums; }

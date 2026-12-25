@@ -24,6 +24,13 @@
     top.classList.add('out')
     setTimeout(() => { deck.push(deck.shift()); layout(); top.classList.remove('out'); setTimeout(() => (busy = false), 250) }, 380)
   }
+  // Jump straight to one story (from a skill, a job or a shared #story-N link)
+  function goTo(k) {
+    if (!all[k]) return; seen()
+    while (deck[0] !== all[k]) deck.push(deck.shift())
+    layout()
+  }
+  window.deckGo = goTo
   function prev() {
     if (busy) return; seen(); const c = deck.pop(); deck.unshift(c)
     if (reduce) { layout(); return }
@@ -41,10 +48,25 @@
     if (e.target.closest('input,textarea')) return
     if (e.key === 'ArrowRight') { e.preventDefault(); next() } else if (e.key === 'ArrowLeft') { e.preventDefault(); prev() }
   })
+  // Story links: skills and jobs open the story that shows them; each card can copy its own link
+  const work = document.getElementById('work')
+  document.querySelectorAll('[data-story]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); goTo(+a.dataset.story)
+    history.replaceState(null, '', '#story-' + (+a.dataset.story + 1))
+    work.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
+  }))
+  const fromHash = () => { const m = /^#story-([1-9])$/.exec(location.hash); if (m && all[+m[1] - 1]) { goTo(+m[1] - 1); work.scrollIntoView() } }
+  window.addEventListener('hashchange', fromHash)
+  document.querySelectorAll('.slink').forEach(b => b.addEventListener('click', async e => {
+    e.stopPropagation()
+    const url = location.origin + '/#story-' + b.dataset.n
+    try { await navigator.clipboard.writeText(url); b.textContent = 'Link copied' } catch (x) { b.textContent = url }
+    setTimeout(() => { b.textContent = 'Copy link to this story' }, 2400)
+  }))
   all.forEach(c => c.addEventListener('click', () => { if (swiped) { swiped = false; return } if (c === deck[0]) next() }))
   // The tipping nudge on the top card runs twice, and stops for good once the cursor reaches the deck
   wrap.addEventListener('mouseenter', () => wrap.classList.add('calm'), { once: true })
-  layout(); wrap.classList.add('ready')
+  layout(); wrap.classList.add('ready'); fromHash()
   // Cards drop in one at a time the first time the deck scrolls into view
   if (!reduce && 'IntersectionObserver' in window) {
     wrap.classList.add('loose')
@@ -55,4 +77,14 @@
     }, { threshold: .25 })
     io.observe(wrap)
   }
+})()
+
+// The laptop's incoming call: Answer shows Tyler on a video call, the red button hangs up
+;(() => {
+  const scene = document.getElementById('laptop'); if (!scene) return
+  const on = (id, fn) => { const el = document.getElementById(id); if (!el) return
+    el.addEventListener('click', fn)
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn() } }) }
+  on('call-answer', () => { scene.classList.add('answered'); document.getElementById('call-hangup')?.focus({ preventScroll: true }) })
+  on('call-hangup', () => { scene.classList.remove('answered'); document.getElementById('call-answer')?.focus({ preventScroll: true }) })
 })()

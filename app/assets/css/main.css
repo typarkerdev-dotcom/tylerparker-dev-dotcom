@@ -6,8 +6,8 @@
   --mute: light-dark(#4c5a54, #a9b8b0);
   --fir: #0f3b2e;
   --fir2: #174c3c;
-  --lime: #d9ec9f;
-  --tom: #e8553d;
+  --lime: #d3e2c4;
+  --tom: #bf4a32;
   --line: light-dark(#dfe6e1, #24342e);
   --card: light-dark(#f4f7f4, #13211c);
   --head: 'Bricolage Grotesque', Inter, sans-serif;
@@ -156,6 +156,25 @@ a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, 
   .site-header nav { display: none; }
 }
 
+
+/* Laptop screen: three panes that take turns, the call card, and the video call after Answer */
+.scene .pane { opacity: 0; }
+.scene .pane:first-child { opacity: 1; }
+.scene .video { display: none; }
+.scene.answered .video { display: inline; }
+.scene.answered .call, .scene.answered .panes { display: none; }
+.scene .answer-btn, .scene .hangup { cursor: pointer; outline: none; }
+.scene .answer-btn:focus-visible .hit, .scene .hangup:focus-visible circle:first-child { fill-opacity: 0; stroke: #fff; stroke-width: 2; }
+.rolecap { margin: 0 0 8px; text-align: center; font-size: 14px; color: #ffffffb3; }
+/* Story links: copy a link to one story, and links from skills and jobs that open a story */
+.slink { align-self: start; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; color: var(--mute); font: 600 13px var(--body); cursor: pointer; }
+.slink:hover { color: var(--ink); border-color: var(--tom); }
+.lnk { display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; margin-top: 10px !important; font-size: 14px; color: var(--mute); }
+.lnk a { color: var(--tom); font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
+.skills li.proof { padding: 0; border-color: var(--tom); }
+.skills li.proof a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; text-decoration: underline dotted var(--tom); text-underline-offset: 4px; }
+.skills li.proof a::after { content: "\2192"; margin-left: 6px; color: var(--tom); }
+
 /* Motion, only for people who haven't asked for less */
 @media (prefers-reduced-motion: no-preference) {
   .cards.ready:not(.seen) .card[data-depth="0"] { animation: nudge 3.4s ease-in-out 1.8s 2; }
@@ -179,6 +198,15 @@ a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, 
   .scene .float-shadow { animation: floatshadow 6s ease-in-out infinite alternate; }
   .scene .ring-pulse { transform-box: fill-box; transform-origin: center; animation: ringpulse 2.4s ease-out infinite; }
   .scene .ring-pulse.late { animation-delay: -1.2s; }
+  .scene .pane { animation: pane 12s infinite; }
+  .scene .pane:first-child { opacity: 0; }
+  .scene .pane:nth-child(2) { animation-delay: 4s; }
+  .scene .pane:nth-child(3) { animation-delay: 8s; }
+  .scene .answer { transform-box: fill-box; transform-origin: center; animation: nudgeanswer 1.6s ease-in-out infinite; }
+  .scene.answered .video { animation: pop .35s ease-out; }
+  @keyframes pane { 0% { opacity: 0 } 4%, 30% { opacity: 1 } 34%, 100% { opacity: 0 } }
+  @keyframes nudgeanswer { 0%, 60%, 100% { transform: scale(1) } 75% { transform: scale(1.18) } }
+  @keyframes pop { from { opacity: 0 } to { opacity: 1 } }
   @keyframes floaty { from { transform: translateY(6px) rotate(-.6deg) } to { transform: translateY(-12px) rotate(.6deg) } }
   @keyframes floatshadow { from { transform: scaleX(1); opacity: .55 } to { transform: scaleX(.82); opacity: .3 } }
   @keyframes ringpulse { from { transform: scale(1); opacity: .9 } to { transform: scale(2.3); opacity: 0 } }

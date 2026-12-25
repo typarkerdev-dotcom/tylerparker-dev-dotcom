@@ -165,7 +165,7 @@ a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, 
 .scene.answered .call, .scene.answered .panes { display: none; }
 .scene .answer-btn, .scene .hangup { cursor: pointer; outline: none; }
 .scene .answer-btn:focus-visible .hit, .scene .hangup:focus-visible circle:first-child { fill-opacity: 0; stroke: #fff; stroke-width: 2; }
-.rolecap { margin: 0 0 8px; text-align: center; font-size: 14px; color: #ffffffb3; }
+.rolecap { margin: -28px 0 8px; position: relative; text-align: center; font-size: 14px; color: #ffffffb3; }
 /* Story links: copy a link to one story, and links from skills and jobs that open a story */
 .slink { align-self: start; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; color: var(--mute); font: 600 13px var(--body); cursor: pointer; }
 .slink:hover { color: var(--ink); border-color: var(--tom); }

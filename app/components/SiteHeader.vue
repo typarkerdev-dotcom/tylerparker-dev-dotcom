@@ -2,6 +2,7 @@
 const links = [
   { href: '#perspective', label: 'Perspective' },
   { href: '#work', label: 'Work' },
+  { href: '#building', label: 'Building' },
   { href: '#experience', label: 'Experience' },
   { href: '#skills', label: 'Skills' },
   { href: '#contact', label: 'Contact' }

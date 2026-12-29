@@ -24,7 +24,7 @@ export default defineNuxtConfig({
       ]
     }
   },
-  // The page ships as plain HTML and CSS. The only JavaScript is the small card-deck script in public/deck.js.
+  // The page ships as plain HTML and CSS. The only JavaScript is the small script in public/deck.js (story panels and the laptop call).
   routeRules: { '/': { noScripts: true } },
   nitro: { prerender: { crawlLinks: false, routes: ['/'] } }
 })

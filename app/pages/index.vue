@@ -3,6 +3,8 @@ import resume from '~/data/resume.json'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 const stories = resume.stories
+// The deck starts in order: card 01 on top, the next three peeking out below it.
+const depth = (i: number) => (i > 3 ? 'hidden' : String(i))
 // Story numbers (0-based) that show each skill in action, and each job's stories
 const skillStory: Record<string, number> = {
   'Requirements': 3, 'User research': 0, 'Stakeholder alignment': 2, 'Agile and Scrum': 1, 'Angular': 0,
@@ -144,42 +146,38 @@ useHead({ script: [{ src: '/deck.js', defer: true, tagPosition: 'bodyClose' }] }
       </div>
     </section>
 
-    <!-- Problems I've solved: colored story panels that scroll sideways -->
+    <!-- Problems I've solved -->
     <section id="work" class="work">
       <div class="wrap">
-        <div class="rail-top">
-          <div>
-            <h2>Problems I've solved</h2>
-            <p class="lede">{{ resume.workIntro }}</p>
-          </div>
-          <div class="railnav">
-            <button id="rail-prev" type="button" aria-label="Previous story">&larr;</button>
-            <span id="rail-pos" class="pos"><b>01</b> / {{ pad(stories.length) }}</span>
-            <button id="rail-next" type="button" aria-label="Next story">&rarr;</button>
-          </div>
+        <h2>Problems I've solved</h2>
+        <p class="lede">{{ resume.workIntro }}</p>
+        <div class="cards">
+          <article v-for="(s, i) in stories" :key="s.title" class="card" :data-depth="depth(i)"
+            :style="{ '--i': Math.min(i, 3), zIndex: stories.length - i }"
+            :inert="i > 0 || undefined" :aria-hidden="i > 0 ? 'true' : 'false'">
+            <div class="head">
+              <span class="num">{{ pad(i + 1) }}</span>
+              <ul class="tags"><li v-for="t in s.tags" :key="t" class="tag">{{ t }}</li></ul>
+              <h3>{{ s.title }}</h3>
+              <p class="where">{{ s.where }}</p>
+              <button type="button" class="slink" :data-n="i + 1">Copy link to this story</button>
+            </div>
+            <dl>
+              <dt>Problem</dt>
+              <dd><p>{{ s.problem }}</p></dd>
+              <dt>What I did</dt>
+              <dd><ul><li v-for="d in s.did" :key="d">{{ d }}</li></ul></dd>
+            </dl>
+            <p class="result">{{ s.result }}</p>
+            <p v-if="s.learned" class="learned">{{ s.learned }}</p>
+          </article>
         </div>
-      </div>
-      <div id="rail" class="rail" tabindex="0" aria-label="Stories, scroll sideways">
-        <article v-for="(s, i) in stories" :id="`story-${i + 1}`" :key="s.title" class="panel" :class="`tone-${i % 5}`">
-          <div class="phead">
-            <ul class="tags"><li v-for="t in s.tags" :key="t" class="tag">{{ t }}</li></ul>
-            <h3>{{ s.title }}</h3>
-            <p class="where">{{ s.where }}</p>
-          </div>
-          <div class="pcols">
-            <div>
-              <h4>The problem</h4>
-              <p>{{ s.problem }}</p>
-            </div>
-            <div>
-              <h4>What I did</h4>
-              <ul><li v-for="d in s.did" :key="d">{{ d }}</li></ul>
-            </div>
-          </div>
-          <p class="result">{{ s.result }}</p>
-          <p v-if="s.learned" class="learned">{{ s.learned }}</p>
-          <button type="button" class="slink" :data-n="i + 1">Copy link to this story</button>
-        </article>
+        <div class="deckbar">
+          <button id="deck-prev" type="button" class="ghost" aria-label="Previous story">&larr;</button>
+          <span id="deck-pos" class="pos"><b>01</b> / {{ pad(stories.length) }}</span>
+          <button id="deck-next" type="button">Next story <span aria-hidden="true">&rarr;</span></button>
+        </div>
+        <p id="deck-count" class="upnext note" aria-live="polite">Up next: <b>{{ stories[1]?.title }}</b></p>
       </div>
     </section>
 

@@ -199,5 +199,49 @@
       ],
       "result": "Testing started from cases everyone had already agreed to."
     }
-  ]
+  ],
+  "building": {
+    "title": "Now building: Last Frame Standing",
+    "body": "Two original movie apps, each taken from user discovery to Figma designs, a Vue and Nuxt build, and deployment on Vercel. Last Frame Standing is the game. Screens and a case study go here as it ships.",
+    "stages": [
+      {
+        "name": "Discovery",
+        "detail": "Where each app starts"
+      },
+      {
+        "name": "Figma",
+        "detail": "A design system and game screens"
+      },
+      {
+        "name": "Build",
+        "detail": "Vue and Nuxt, tests on every pull request"
+      },
+      {
+        "name": "Deploy",
+        "detail": "Vercel"
+      }
+    ],
+    "links": [
+      {
+        "name": "Jira board",
+        "detail": "Sprints and backlog",
+        "url": "https://tylerparkerdev.atlassian.net/jira/software/projects/SCRUM/boards/1"
+      },
+      {
+        "name": "Figma file",
+        "detail": "Design system and screens",
+        "url": "https://www.figma.com/design/Z8n8F0Echo57p52Zlpyfjn/"
+      },
+      {
+        "name": "Notion page",
+        "detail": "Business case, roadmap, tech stack",
+        "url": "https://app.notion.com/p/43a8ba1eee8b81148816d581fe5bda3e"
+      },
+      {
+        "name": "GitHub repo",
+        "detail": "Nuxt code and pull requests",
+        "url": "https://github.com/typarkerdev-dotcom/last-frame-standing"
+      }
+    ]
+  }
 }

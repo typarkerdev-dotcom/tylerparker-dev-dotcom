@@ -115,12 +115,48 @@ a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, 
   .card .result, .card .learned { grid-column: 1; }
 }
 
-/* Experience */
-.tl { margin-top: 32px; display: grid; }
-.job { display: grid; grid-template-columns: 10em minmax(0, 1fr); gap: 20px; padding: 22px 0; border-top: 1px solid var(--line); }
-.yrs { font-weight: 600; color: var(--mute); }
+/* Now building */
+.bhead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+.bhead .lede { margin: 0; }
+.stages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.stages li { border-radius: 18px; padding: 18px; min-height: 140px; display: grid; align-content: space-between; gap: 10px; color: #fff; }
+.stages b { font: 800 20px var(--head); letter-spacing: -.01em; }
+.stages span { font-size: 15px; opacity: .85; }
+.stages .tone-0 { background: var(--fir); }
+.stages .tone-1 { background: var(--fir2); }
+.stages .tone-2 { background: var(--lime); color: #16201c; }
+.stages .tone-3 { background: var(--tom); }
+.tools { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.tools a { display: grid; gap: 2px; min-height: 48px; padding: 14px 18px; border-radius: 18px; border: 1.5px solid var(--line); text-decoration: none; transition: border-color .2s, background .2s; }
+.tools a:hover { border-color: var(--tom); background: var(--card); }
+.tools b { font-weight: 600; }
+.tools b::after { content: " \2197"; color: var(--tom); }
+.tools span { font-size: 14px; color: var(--mute); }
+@media (max-width: 820px) { .bhead { grid-template-columns: minmax(0, 1fr); gap: 12px; } .stages, .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .tools { grid-template-columns: minmax(0, 1fr); } }
+
+/* Experience: a timeline of roles, then each role */
+#experience { border-top: 1px solid var(--line); }
+.timeline { margin-top: 32px; }
+.axis { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); font-size: 13px; color: var(--mute); margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.lane { position: relative; height: 58px; border-top: 1px solid var(--line); }
+.lane .bar { position: absolute; top: 9px; bottom: 9px; border-radius: 12px; padding: 0 14px; display: flex; align-items: center; font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; color: #fff; }
+.lane .bar span { overflow: hidden; text-overflow: ellipsis; }
+.lane .tone-0 { background: var(--fir); }
+.lane .tone-1 { background: var(--fir2); }
+.lane .tone-2 { background: var(--lime); color: #16201c; }
+.lane .tone-3 { background: var(--tom); }
+.roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 48px; margin-top: 32px; }
+.job { padding: 20px 0; border-top: 1px solid var(--line); }
+.yrs { font-weight: 600; color: var(--mute); margin: 0 0 4px; font-size: 14.5px; }
 .job h3 span { font-weight: 500; color: var(--mute); }
 .job p { margin: 6px 0 0; }
+@media (max-width: 760px) {
+  .roles { grid-template-columns: minmax(0, 1fr); }
+  .axis span:nth-child(even) { visibility: hidden; }
+  .lane .bar { padding: 0 8px; font-size: 13.5px; }
+  .lane .bar.tight span { display: none; }
+}
 
 /* Skills and education */
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px; margin-top: 28px; }
@@ -152,7 +188,6 @@ a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, 
 
 @media (max-width: 820px) {
   .hero .wrap, .persp .wrap, .contact .wrap { grid-template-columns: minmax(0, 1fr); }
-  .job { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .site-header nav { display: none; }
 }
 
@@ -221,7 +256,7 @@ a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, 
   .ground::after, .site-footer::before { animation: wave 20s linear infinite; }
   @keyframes wave { from { -webkit-mask-position: 0 0; mask-position: 0 0 } to { -webkit-mask-position: -1200px 0; mask-position: -1200px 0 } }
   @supports (animation-timeline: view()) {
-    section:not(.hero) h2, .persp blockquote, .lede, .job, .skills > div, .edu > li, .contact form {
+    section:not(.hero) h2, .persp blockquote, .lede, .job, .stages > li, .skills > div, .edu > li, .contact form {
       animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%;
     }
     .hero .wrap > div:first-child { animation: fade linear both; animation-timeline: scroll(root); animation-range: 0 600px; }
@@ -235,7 +270,7 @@ a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, 
 }
 
 @media print {
-  .site-header, .ground, .art, .cta, .contact form, .deckbar, .upnext, .site-footer { display: none !important; }
+  .site-header, .ground, .art, .cta, .contact form, .deckbar, .upnext, .tools, .site-footer { display: none !important; }
   .hero, .contact { background: #fff; color: #000; }
 }
 @media print {

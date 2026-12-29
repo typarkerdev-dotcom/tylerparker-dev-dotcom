@@ -15,6 +15,12 @@ const jobStories: Record<string, number[]> = {
 }
 const storyShort = ['Bank suite rebuild', 'Partner suite and Scrum', 'CMS feed replacement', 'Carrier data integrations', 'Requirements into tests']
 
+// The timeline runs from the first role to this year, oldest lane first.
+const timeline = resume.jobs.map(j => { const [a, b] = j.years.split(' to ').map(Number); return { ...j, start: a, end: b } }).reverse()
+const y0 = Math.min(...timeline.map(j => j.start)), y1 = Math.max(...timeline.map(j => j.end))
+const years = Array.from({ length: y1 - y0 + 1 }, (_, i) => y0 + i)
+const pct = (y: number) => +(((y - y0) / (y1 - y0 + 1)) * 100).toFixed(2)
+
 useHead({ script: [{ src: '/deck.js', defer: true, tagPosition: 'bodyClose' }] })
 </script>
 
@@ -175,20 +181,46 @@ useHead({ script: [{ src: '/deck.js', defer: true, tagPosition: 'bodyClose' }] }
       </div>
     </section>
 
-    <!-- Experience -->
+    <!-- Now building -->
+    <section id="building" class="building">
+      <div class="wrap">
+        <div class="bhead">
+          <h2>{{ resume.building.title }}</h2>
+          <p class="lede">{{ resume.building.body }}</p>
+        </div>
+        <ol class="stages">
+          <li v-for="(st, i) in resume.building.stages" :key="st.name" :class="`tone-${i}`">
+            <b>{{ st.name }}</b><span>{{ st.detail }}</span>
+          </li>
+        </ol>
+        <ul class="tools" aria-label="Last Frame Standing project links">
+          <li v-for="l in resume.building.links" :key="l.url">
+            <a :href="l.url" target="_blank" rel="noopener"><b>{{ l.name }}</b><span>{{ l.detail }}</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Experience: a timeline of roles, then each role -->
     <section id="experience">
       <div class="wrap">
         <h2>Every side of a software team</h2>
-        <div class="tl">
-          <div v-for="j in resume.jobs" :key="j.role + j.years" class="job">
-            <div class="yrs">{{ j.years }}</div>
-            <div>
-              <h3>{{ j.role }} <span>{{ j.orgShort }}</span></h3>
-              <p v-if="j.summary">{{ j.summary }}</p>
-              <p v-if="jobStories[j.role]" class="lnk">{{ jobStories[j.role].length > 1 ? 'Stories:' : 'Story:' }}
-                <a v-for="k in jobStories[j.role]" :key="k" :href="`#story-${k + 1}`" :data-story="k">{{ pad(k + 1) }} {{ storyShort[k] }}</a>
-              </p>
+        <div class="timeline" aria-hidden="true">
+          <div class="axis"><span v-for="y in years" :key="y">{{ y }}</span></div>
+          <div v-for="(j, i) in timeline" :key="j.role + j.years" class="lane">
+            <div class="bar" :class="[`tone-${i}`, { tight: j.end - j.start < 2 }]" :style="{ left: pct(j.start) + '%', width: (pct(j.end + 1) - pct(j.start)).toFixed(2) + '%' }">
+              <span>{{ j.role }}</span>
             </div>
+          </div>
+        </div>
+        <div class="roles">
+          <div v-for="j in resume.jobs" :key="j.role + j.years" class="job">
+            <p class="yrs">{{ j.years }}</p>
+            <h3>{{ j.role }} <span>{{ j.orgShort }}</span></h3>
+            <p v-if="j.summary">{{ j.summary }}</p>
+            <p v-if="jobStories[j.role]" class="lnk">{{ jobStories[j.role].length > 1 ? 'Stories:' : 'Story:' }}
+              <a v-for="k in jobStories[j.role]" :key="k" :href="`#story-${k + 1}`" :data-story="k">{{ pad(k + 1) }} {{ storyShort[k] }}</a>
+            </p>
           </div>
         </div>
       </div>

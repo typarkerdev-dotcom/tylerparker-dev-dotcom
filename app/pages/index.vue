@@ -230,7 +230,7 @@ useHead({ script: [{ src: '/deck.js', defer: true, tagPosition: 'bodyClose' }] }
     <section id="skills" style="padding-top:0">
       <div class="wrap">
         <h2>Skills</h2>
-        <p class="lede">Underlined skills open the story that shows them in action.</p>
+        <p class="lede">Underlined skills link to the story where I used them.</p>
         <div class="skills">
           <div v-for="s in resume.skills" :key="s.group">
             <h3>{{ s.group }}</h3>
@@ -252,7 +252,7 @@ useHead({ script: [{ src: '/deck.js', defer: true, tagPosition: 'bodyClose' }] }
     <section id="contact" class="contact">
       <div class="wrap">
         <div>
-          <h2>Building something people love? Let's talk.</h2>
+          <h2>Hiring for product, QA or engineering? Let's talk.</h2>
           <div class="links">
             <a :href="`mailto:${resume.email}`">{{ resume.email }}</a>
             <a :href="resume.linkedin" target="_blank" rel="noopener">{{ resume.linkedinLabel }}</a>

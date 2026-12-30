@@ -1,6 +1,6 @@
 {
   "name": "Tyler Parker",
-  "headline": "Product builder: product management, QA and software engineering",
+  "headline": "Product builder across product management, QA and software engineering",
   "location": "Portland, Oregon",
   "email": "typarkerdev@gmail.com",
   "linkedin": "https://www.linkedin.com/in/tylerparkerdev/",
@@ -10,13 +10,13 @@
     "I turn what stakeholders need into clear backlog items, user stories and acceptance criteria, then help engineering and QA see them through. I bring years of insurance and Medicare plan data work from Via Benefits, I'm proficient in Figma, and I use AI design and coding tools hands-on."
   ],
   "intro": [
-    "I turn what stakeholders need into clear backlog items, user stories and acceptance criteria, then help engineering and QA see them through."
+    "I turn what stakeholders need into backlog items, user stories and acceptance criteria, then help engineering and QA see them through."
   ],
   "perspective": {
     "label": "Perspective",
-    "title": "Why range matters now",
-    "quote": "AI makes the code, the mockup and the spec faster. Deciding what to build, and keeping the pieces in line, is still the hard part.",
-    "body": "The trouble usually lives in the handoffs: requirements that get lost, designs that ignore the data, features that pass their tests and still miss the goal. I've done each of those jobs, so I can keep a product whole from the first conversation to release."
+    "title": "Why I work across roles",
+    "quote": "AI speeds up the code, the mockup and the spec. Deciding what to build and keeping those pieces in line is still the hard part.",
+    "body": "Problems usually start at the handoffs between roles. Requirements get lost, designs ignore the data, and features pass their tests but miss the goal. I've done each of those jobs, so I can follow a product from the first conversation to release."
   },
   "jobs": [
     {
@@ -130,11 +130,11 @@
       "onResume": true,
       "problem": "A bank's internal customer service suite ran on legacy .NET. It held about 36 forms, data tables and a telephony integration, and agents worked in it while on calls with customers, so call times couldn't slip.",
       "did": [
-        "Worked through the legacy .NET code to learn what each screen really did.",
-        "Shadowed the agents who used it and queried app usage data, so the rebuild followed how they actually worked, not just what the old code said.",
-        "Balanced call times, performance and strict functional parity in every decision."
+        "Worked through the legacy .NET code to learn what each screen did.",
+        "Shadowed the agents who used it and queried app usage data, so the rebuild followed how agents worked as well as what the old code did.",
+        "Weighed call times, performance and strict functional parity in every decision."
       ],
-      "result": "Rebuilt the suite in Angular, and documented how the old system worked and what it depended on so project managers could plan the roadmap to delivery."
+      "result": "Rebuilt the suite in Angular. I also documented how the old system worked and what it depended on, so project managers could plan the roadmap to delivery."
     },
     {
       "tags": [
@@ -147,10 +147,10 @@
       "problem": "An enterprise partner administration suite for financing requests and invoices had to move to Angular, under strict performance and structural specifications.",
       "did": [
         "Built the migration as an engineer on the team.",
-        "Served as Scrum Master at the same time: ran standups, backlog grooming, sprint planning and retros.",
-        "Tracked progress and kept Jira ticket hygiene in order, so the backlog always showed where the work really stood."
+        "Served as Scrum Master on the same team, running standups, backlog grooming, sprint planning and retros.",
+        "Tracked progress and kept Jira tickets up to date, so the backlog showed where the work stood."
       ],
-      "result": "Carried the engineering and the team's process side by side."
+      "result": "Wrote migration code and ran the team's Scrum process during the same project."
     },
     {
       "tags": [
@@ -165,10 +165,10 @@
         "Led discovery with carriers on what data they had and in what formats, and with engineering on what it could build.",
         "Queried prior-year benefit data with SQL to normalize the different formats.",
         "Weighed having internal analysts comb carrier reports by hand, which meant slower work, more errors and constant upkeep, against one standard intake form. Recommended the form, so carriers sign off on their own plan data.",
-        "Presented findings to department heads and kept the dev team, carrier account managers and leadership aligned through thorough documentation."
+        "Presented findings to department heads, and kept the dev team, carrier account managers and leadership aligned through thorough documentation."
       ],
       "result": "34 of 40 carriers went live on the first day of enrollment.",
-      "learned": "What I took from it: write notes, ask questions and restate concerns, so no stakeholder works from the wrong picture."
+      "learned": "I learned to write notes, ask questions and restate concerns, so no stakeholder works from the wrong picture."
     },
     {
       "tags": [
@@ -179,11 +179,11 @@
       "where": "Data Integration Specialist, Via Benefits",
       "problem": "Customer data had to reach insurance carrier partners in the shape each one needed, and the development teams needed someone who understood both sides.",
       "did": [
-        "Served as the domain expert between internal development teams and carrier partners.",
+        "Was the domain expert between internal development teams and carrier partners.",
         "Gathered integration requirements from carriers and turned them into work the developers could build.",
         "Transformed customer data for delivery to carriers."
       ],
-      "result": "Kept carrier integrations understood on both sides of the handoff."
+      "result": "Carriers and developers worked from the same understanding of each integration."
     },
     {
       "tags": [
@@ -202,11 +202,11 @@
   ],
   "building": {
     "title": "Now building: Last Frame Standing",
-    "body": "Two original movie apps, each taken from user discovery to Figma designs, a Vue and Nuxt build, and deployment on Vercel. Last Frame Standing is the game. Screens and a case study go here as it ships.",
+    "body": "I'm building two original movie apps, each one from user discovery through Figma designs and a Vue and Nuxt build to deployment on Vercel. Last Frame Standing is the game. I'll add its screens and a case study here as it ships.",
     "stages": [
       {
         "name": "Discovery",
-        "detail": "Where each app starts"
+        "detail": "User discovery for each app"
       },
       {
         "name": "Figma",

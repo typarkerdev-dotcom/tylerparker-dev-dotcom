@@ -37,6 +37,44 @@ section { padding: 72px 0; }
 .site-header nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
 .site-header nav a { text-decoration: none; opacity: .85; padding: 10px 0; }
 .site-header nav a:hover { opacity: 1; text-decoration: underline; }
+/* The way into Last Frame Standing: a small cinema marquee in the game's own velvet and brass.
+   The bulbs chase for a few seconds after the page loads, then again on hover or focus. */
+.playbtn { position: relative; display: inline-flex; padding: 8px; border-radius: 14px; background: #4a0e13; color: #fff; text-decoration: none; box-shadow: 0 0 0 1px #c8a15a, 0 0 18px #e8d2a255; transition: transform .2s ease-out, box-shadow .2s ease-out; }
+.playbtn .face { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 14px; border-radius: 7px; background: linear-gradient(#b0262f, #8e1b24); font: 800 20px/1 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+.playbtn .face::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, #ffffff59 50%, transparent 60%); transform: translateX(-100%); }
+.playbtn .tri { width: 12px; height: 14px; fill: #e8d2a2; flex: none; }
+.playbtn .bulbs { position: absolute; inset: 0; width: 100%; height: 100%; }
+.playbtn .bulbs rect { x: 4px; y: 4px; width: calc(100% - 8px); height: calc(100% - 8px); rx: 10px; fill: none; stroke: #a8843f; stroke-width: 4px; stroke-linecap: round; stroke-dasharray: 0 10; }
+.playbtn .bulbs .lit { stroke: #fff3d1; stroke-dasharray: 0 30; animation: chase .9s steps(3) 5; }
+.playbtn.large { margin-top: 24px; padding: 11px; border-radius: 18px; }
+.playbtn.large .face { min-height: 46px; padding: 0 22px; font-size: 27px; }
+.playbtn.large .tri { width: 16px; height: 19px; }
+.playbtn.large .bulbs rect { x: 5.5px; y: 5.5px; width: calc(100% - 11px); height: calc(100% - 11px); rx: 13px; stroke-width: 5px; }
+.playbtn:hover, .playbtn:focus-visible { transform: translateY(-2px) scale(1.03); box-shadow: 0 0 0 1px #e8d2a2, 0 0 30px #e8d2a2a6; }
+.playbtn:active { transform: none; }
+.playbtn:is(:hover, :focus-visible) .lit { animation: chase-on .6s steps(3) infinite; }
+.playbtn:is(:hover, :focus-visible) .face::after { transform: translateX(100%); transition: transform .7s ease-out; }
+.playbtn:focus-visible { outline-color: #fff; }
+@keyframes chase { to { stroke-dashoffset: -30; } }
+@keyframes chase-on { to { stroke-dashoffset: -30; } }
+@media (prefers-reduced-motion: reduce) {
+  .playbtn, .playbtn .face::after { transition: none !important; }
+  .playbtn:is(:hover, :focus-visible) { transform: none; }
+  .playbtn .bulbs .lit { animation: none !important; }
+}
+.site-header .playbtn:is(:hover, :focus-visible) { transform: scale(1.03); }
+.site-header .playbtn:focus-visible { outline-offset: 1px; }
+@media (max-width: 900px) { .site-header .wrap, .site-header nav { gap: 14px; } }
+@media (max-width: 480px) {
+  .site-header .wrap { gap: 10px; flex-wrap: nowrap; }
+  .site-header .mark { white-space: nowrap; }
+  .site-header .playbtn .face { padding: 0 10px; gap: 6px; font-size: 18px; }
+  .playbtn.large .face { padding: 0 16px; font-size: 23px; }
+}
+@media (max-width: 374px) {
+  .site-header .playbtn .extra { display: none; }
+  .playbtn.large .face { padding: 0 10px; font-size: 20px; }
+}
 .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid currentColor; font-size: 16px; font-family: var(--body); }
 .btn.solid { background: var(--tom); border-color: var(--tom); color: #fff; }
 .btn.solid:hover { filter: brightness(1.06); }

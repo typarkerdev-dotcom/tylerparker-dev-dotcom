@@ -186,7 +186,10 @@ useHead({ script: [{ src: '/deck.js', defer: true, tagPosition: 'bodyClose' }] }
       <div class="wrap">
         <div class="bhead">
           <h2>{{ resume.building.title }}</h2>
-          <p class="lede">{{ resume.building.body }}</p>
+          <div>
+            <p class="lede">{{ resume.building.body }}</p>
+            <PlayButton large>Play Last Frame Standing</PlayButton>
+          </div>
         </div>
         <ol class="stages">
           <li v-for="(st, i) in resume.building.stages" :key="st.name" :class="`tone-${i}`">

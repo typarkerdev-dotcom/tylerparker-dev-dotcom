@@ -1,0 +1,49 @@
+<script setup lang="ts">
+import '~/assets/css/case-study.css'
+
+const title = 'Last Frame Standing case study | Tyler Parker'
+const description = 'How I designed and built Last Frame Standing, a movie game where you keep one film a year until one is left.'
+useHead({
+  title,
+  meta: [
+    { name: 'description', content: description },
+    { property: 'og:title', content: title },
+    { property: 'og:description', content: description }
+  ]
+})
+</script>
+
+<template>
+  <div class="case">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Case study</p>
+          <h1>Last Frame Standing</h1>
+          <p class="role">A movie game where you keep one film a year until one is left.</p>
+          <p class="sum">I took it from an idea to a live game. This page covers how it started, how the screens were designed and how it was built and tested.</p>
+          <PlayButton large>Play it now</PlayButton>
+        </div>
+        <nav class="toc" aria-label="On this page">
+          <a href="#discovery"><b>Discovery</b><span>Where the idea came from</span></a>
+          <a href="#design"><b>Design</b><span>The screens, and what changed</span></a>
+          <a href="#build"><b>Build</b><span>Stack, data and testing</span></a>
+        </nav>
+      </div>
+    </section>
+    <div class="ground" aria-hidden="true" />
+    <CaseDiscovery />
+    <CaseDesign />
+    <CaseBuild />
+    <section class="closing">
+      <div class="wrap">
+        <h2>See it for yourself</h2>
+        <p>Play a run, or read the code behind it.</p>
+        <div class="cta">
+          <PlayButton large>Play Last Frame Standing</PlayButton>
+          <a class="btn" href="https://github.com/typarkerdev-dotcom/last-frame-standing">See the code on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>

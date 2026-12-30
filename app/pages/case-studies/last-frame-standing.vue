@@ -21,13 +21,14 @@ useHead({
           <p class="eyebrow">Case study</p>
           <h1>Last Frame Standing</h1>
           <p class="role">A movie game where you keep one film a year until one is left.</p>
-          <p class="sum">I took it from an idea to a live game. This page covers how it started, how the screens were designed and how it was built and tested.</p>
+          <p class="sum">I took it from an idea to a live game. This page covers how it started, how the screens were designed, how it was built and tested, and what comes next.</p>
           <PlayButton large>Play it now</PlayButton>
         </div>
         <nav class="toc" aria-label="On this page">
           <a href="#discovery"><b>Discovery</b><span>Where the idea came from</span></a>
           <a href="#design"><b>Design</b><span>The screens, and what changed</span></a>
           <a href="#build"><b>Build</b><span>Stack, data and testing</span></a>
+          <a href="#deploy"><b>Deploy</b><span>What shipped, and what's next</span></a>
         </nav>
       </div>
     </section>
@@ -35,6 +36,7 @@ useHead({
     <CaseDiscovery />
     <CaseDesign />
     <CaseBuild />
+    <CaseDeploy />
     <section class="closing">
       <div class="wrap">
         <h2>See it for yourself</h2>

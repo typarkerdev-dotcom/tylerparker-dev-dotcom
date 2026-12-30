@@ -15,6 +15,6 @@ All resume text lives in `app/data/resume.json`. The page and the PDF both read 
 
 ## Case studies
 
-`/case-studies/last-frame-standing` is the Last Frame Standing case study. It can't sit under `/last-frame-standing`, because every address there goes to the game. Each section is its own component in `app/components/case/`, and the page's styles are in `app/assets/css/case-study.css`. The home page doesn't link to it yet.
+`/case-studies/last-frame-standing` is the Last Frame Standing case study. It can't sit under `/last-frame-standing`, because every address there goes to the game. Each section is its own component in `app/components/case/`, and the page's styles are in `app/assets/css/case-study.css`. The roadmap in `Deploy.vue` is copied from Jira by hand, so update it when a release ships. The home page doesn't link to the page yet.
 
 The screen pictures in `public/case-studies/last-frame-standing/` are exported from the Figma file and show made-up films. Don't use screenshots with real posters: TMDB's terms allow its images to be kept for 6 months at most.

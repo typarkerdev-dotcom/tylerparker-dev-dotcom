@@ -16,6 +16,7 @@ const links = [
       <nav aria-label="Main">
         <a v-for="l in links" :key="l.href" :href="l.href">{{ l.label }}</a>
       </nav>
+      <PlayButton />
     </div>
   </header>
 </template>

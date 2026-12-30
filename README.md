@@ -11,7 +11,7 @@ All resume text lives in `app/data/resume.json`. The page and the PDF both read 
 
 ## Last Frame Standing
 
-`/last-frame-standing` is the game, which has [its own repository](https://github.com/typarkerdev-dotcom/last-frame-standing) and Vercel project. The rewrite in `vercel.json` passes every address under that path to it, so the address bar stays on this site. It only works on Vercel, not with `npm run dev`.
+`/last-frame-standing` is the game, which has [its own repository](https://github.com/typarkerdev-dotcom/last-frame-standing) and Vercel project. The rewrite in `vercel.json` passes every address under that path to it, with or without a slash at the end, so the address bar stays on this site. It only works on Vercel, not with `npm run dev`.
 
 ## Case studies
 

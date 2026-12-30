@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/last-frame-standing/:path*",
+      "destination": "https://last-frame-standing.vercel.app/last-frame-standing/:path*"
+    }
+  ]
+}

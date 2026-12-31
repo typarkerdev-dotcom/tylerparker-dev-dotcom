@@ -156,6 +156,8 @@ a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, 
 /* Now building */
 .bhead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; }
 .bhead .lede { margin: 0; }
+.tryit { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 24px; }
+.tryit .playbtn { margin-top: 0; }
 .stages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .stages li { border-radius: 18px; padding: 18px; min-height: 140px; display: grid; align-content: space-between; gap: 10px; color: #fff; }
 .stages b { font: 800 20px var(--head); letter-spacing: -.01em; }

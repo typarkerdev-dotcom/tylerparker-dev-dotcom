@@ -8,7 +8,8 @@ useHead({
   meta: [
     { name: 'description', content: description },
     { property: 'og:title', content: title },
-    { property: 'og:description', content: description }
+    { property: 'og:description', content: description },
+    { name: 'theme-color', content: '#4a0e13' }
   ]
 })
 </script>
@@ -18,29 +19,27 @@ useHead({
     <section class="hero">
       <div class="wrap">
         <div>
-          <p class="eyebrow">Case study</p>
+          <p class="eyebrow"><a href="/">Tyler Parker's portfolio</a> / Case study</p>
           <h1>Last Frame Standing</h1>
           <p class="role">A movie game where you keep one film a year until one is left.</p>
-          <p class="sum">I made it for movie fans who care what happens behind the scenes, and took it from an idea to a live game. This page covers how it started, how the screens were designed, how it was built and tested, and what comes next.</p>
+          <p class="sum">I made it for movie fans who care what happens behind the scenes, and took it from an idea to a live game.</p>
           <PlayButton large>Play it now</PlayButton>
         </div>
-        <nav class="toc" aria-label="On this page">
-          <a href="#discovery"><b>Discovery</b><span>The idea, and who it's for</span></a>
-          <a href="#design"><b>Design</b><span>The screens, and what changed</span></a>
-          <a href="#build"><b>Build</b><span>Stack, data and testing</span></a>
-          <a href="#deploy"><b>Deploy</b><span>What shipped, and what's next</span></a>
+        <img class="still" src="/case-studies/last-frame-standing/pick-desktop.webp" alt="The pick screen, with a big 1994 marquee sign and six posters to choose from" width="1440" height="900">
+        <nav class="toc" aria-label="Sections">
+          <a href="#discovery">Discovery</a>
+          <a href="#design">Design</a>
+          <a href="#build">Build</a>
+          <a href="#deploy">Deploy</a>
         </nav>
       </div>
     </section>
-    <div class="ground" aria-hidden="true" />
     <CaseDiscovery />
     <CaseDesign />
     <CaseBuild />
     <CaseDeploy />
-    <section class="closing">
+    <section class="closing" aria-label="Play the game or see the code">
       <div class="wrap">
-        <h2>See it for yourself</h2>
-        <p>Play a run, or read the code behind it.</p>
         <div class="cta">
           <PlayButton large>Play Last Frame Standing</PlayButton>
           <a class="btn" href="https://github.com/typarkerdev-dotcom/last-frame-standing">See the code on GitHub</a>

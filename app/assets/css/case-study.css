@@ -1,82 +1,124 @@
-/* The case study page. Colors, type and the hero come from main.css. */
-.case .hero { padding-bottom: 32px; }
-.case .eyebrow { margin: 0 0 10px; font-weight: 600; color: var(--lime); }
-.case .hero h1 { font-size: clamp(42px, 6vw, 68px); }
-.case .toc { display: grid; gap: 10px; justify-self: end; width: min(100%, 380px); }
-.case .toc a { display: grid; gap: 2px; padding: 14px 18px; border-radius: 14px; border: 1.5px solid #ffffff33; text-decoration: none; }
-.case .toc a:hover { border-color: #fff; background: #ffffff14; }
-.case .toc b { font: 800 20px var(--head); }
-.case .toc span { font-size: 15px; color: #ffffffd9; }
-.case .design, .case .deploy { background: var(--card); }
-.case .sub { font-size: clamp(23px, 2.8vw, 29px); font-weight: 800; margin-top: 64px; }
-.case h4 { font: 600 20px/1.25 var(--head); margin: 0; }
-.case .lede a, .case .facts a, .case .note a, .case .tests a, .case .stack a { color: var(--ink); text-underline-offset: 3px; }
+/* The case study page. It wears the game's own theater look, so it never reads as the main portfolio.
+   The colors are the game's Figma tokens. The header and footer change on this page only. */
+body:has(.case) {
+  color-scheme: dark;
+  --bg: #0e0b0a; --card: #1c1513; --ink: #f4ecdc; --mute: #b9a98f; --line: #3a2d25;
+  --velvet: #6e141b; --brass: #c8a15a; --brass-light: #e8d2a2; --tom: #c8a15a;
+  --head: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --bulbs: radial-gradient(circle, #e8d2a2 3px, #e8d2a200 3.6px) 0 50% / 18px 100% repeat-x;
+}
+/* Header: velvet, with a row of marquee bulbs under it */
+body:has(.case) .site-header { background: #4a0e13; border-bottom: 0; }
+body:has(.case) .site-header::after { content: ""; display: block; height: 14px; background: var(--bulbs), var(--velvet); border-bottom: 1px solid var(--brass); }
+body:has(.case) .mark { font-family: 'Bricolage Grotesque', Inter, sans-serif; margin-right: 0; }
+.where { margin: 0 auto 0 0; padding: 3px 10px; border: 1px solid var(--brass); border-radius: 999px; color: var(--brass-light); font-size: 13px; font-weight: 600; white-space: nowrap; }
+html:has(.case) { scroll-padding-top: 84px; }
+/* Footer: the same bulbs in place of the pines */
+body:has(.case) .site-footer { height: 14px; background: var(--bulbs), var(--velvet); border-top: 1px solid var(--brass); }
+body:has(.case) .site-footer::before, body:has(.case) .forest { display: none; }
+
+.case section { padding: 52px 0; }
+.case h2, .case h1, .case .sub, .case .flow h3, .case .file h3, .case .roadmap h4 { font-family: var(--head); font-weight: 800; text-transform: uppercase; letter-spacing: .01em; }
+.case h2 { font-size: clamp(38px, 5vw, 54px); color: var(--brass-light); }
+.case .sub { font-size: clamp(24px, 2.6vw, 29px); margin-top: 40px; }
+.case h4 { font: 600 18px/1.25 var(--body); margin: 0; }
+.case .lede { max-width: 72ch; }
+.case .lede a, .case .facts a, .case .note a, .case .tests a, .case .stack a { color: var(--brass-light); text-underline-offset: 3px; }
 .case img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.case .design, .case .deploy { background: #15100e; }
 
-.case .flow { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 44px; }
-.case .flow li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 32px; align-items: center; }
-.case .flow p { margin: 8px 0 0; color: var(--mute); }
-.case .flow .num { display: block; font: 800 32px/1 var(--head); color: var(--tom); margin-bottom: 8px; }
+.case .hero { padding: 48px 0; background: radial-gradient(ellipse at 75% 0, #6e141b, #2a0a0d 55%, #0e0b0a); border-bottom: 1px solid var(--line); }
+.case .eyebrow { margin: 0 0 10px; font-weight: 600; color: var(--brass-light); }
+.case .eyebrow a { text-underline-offset: 3px; }
+.case .hero h1 { font-size: clamp(52px, 7.4vw, 92px); line-height: .95; color: var(--ink); }
+.case .role { color: var(--brass-light); }
+.case .still { border: 1px solid var(--brass); box-shadow: 0 0 60px #e8d2a22e; }
+.case .toc { display: none; }
+
+.case .flow { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
+.case .flow h3 { margin-top: 12px; font-size: 24px; }
+.case .flow h3 span { color: var(--brass); margin-right: 4px; }
+.case .flow p { margin: 4px 0 0; color: var(--mute); }
 /* The widths match the frames' shapes, so both come out the same height */
-.case .frames { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .4621fr); gap: 16px; }
-.case .frames.solo { grid-template-columns: minmax(0, 1fr); }
+.case .frames { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .4621fr); gap: 12px; }
+.case .frames img { border: 1px solid var(--line); }
 
-.case .figma { display: block; width: 100%; height: min(70vh, 600px); margin: 28px 0 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+.case .file { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; align-items: center; margin-top: 44px; padding: 20px; border: 1px solid var(--brass); border-radius: 16px; background: var(--bg); text-decoration: none; transition: border-color .2s ease-out, box-shadow .2s ease-out; }
+.case .file:hover { border-color: var(--brass-light); box-shadow: 0 0 30px #e8d2a233; }
+.case .file h3 { font-size: 29px; }
+.case .file p { margin: 8px 0 0; }
+.case .file .go { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; padding: 0 20px; border-radius: 8px; background: var(--brass); color: #0e0b0a; font-weight: 600; }
+.case .file:hover .go { background: #d9b877; }
 
-.case .change { margin-top: 40px; }
-.case .change > p { max-width: 68ch; margin: 8px 0 0; }
-.case .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 20px; }
-.case .pair figure { margin: 0; display: grid; gap: 14px; align-content: start; }
-.case .pair figcaption { font-size: 15px; color: var(--mute); }
-.case .pair figcaption b { color: var(--ink); margin-right: 6px; }
-
-.case .stack { margin: 24px 0 0; }
-.case .stack > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 4px 32px; padding: 16px 0; border-top: 1px solid var(--line); }
-.case .stack dt { font: 600 18px/1.4 var(--head); }
+.case .stack { margin: 16px 0 0; }
+.case .stack > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 2px 32px; padding: 11px 0; border-top: 1px solid var(--line); }
+.case .stack dt { font-weight: 600; }
 .case .stack dd { margin: 0; max-width: 68ch; }
 
-.case .model { margin-top: 28px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow-x: auto; }
+.case .model { margin-top: 20px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow-x: auto; }
 .case .model:focus-visible { outline: 3px solid var(--tom); outline-offset: 3px; }
 .case .model svg { display: block; width: 100%; min-width: 860px; height: auto; font-family: var(--body); }
 .case .model .links path { fill: none; stroke: var(--mute); stroke-width: 1.5; }
 .case .model .ends text { font-size: 12.5px; fill: var(--mute); }
 .case .model .box { fill: var(--bg); stroke: var(--mute); }
-.case .model .head { fill: var(--fir); }
+.case .model .head { fill: var(--velvet); }
 .case .model .tname { font-size: 15px; font-weight: 600; fill: #fff; }
 .case .model .col { font-size: 14px; fill: var(--ink); }
 
-.case .rules { margin: 24px 0 0; padding-left: 1.4em; columns: 2; column-gap: 48px; }
-.case .rules li { break-inside: avoid; padding: 8px 0 8px 6px; }
+.case .rules { margin: 14px 0 0; padding-left: 1.4em; columns: 2; column-gap: 48px; }
+.case .rules li { break-inside: avoid; padding: 4px 0 4px 6px; }
 .case .rules li::marker { font: 800 18px var(--head); color: var(--tom); }
-.case .rules b { display: block; font-weight: 600; }
-.case .after { margin-top: 40px; }
+.case .rules b { font-weight: 600; }
+.case .rules li { color: var(--mute); }
+.case .rules b { color: var(--ink); }
 
 .case .facts { max-width: 68ch; }
 .case .facts p { margin: 12px 0 0; }
-.case .tests { list-style: none; margin: 24px 0 20px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
+.case .tests { list-style: none; margin: 18px 0 16px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 48px; }
 .case .tests li { border-left: 3px solid var(--tom); padding-left: 16px; }
 .case .tests p { margin: 6px 0 8px; }
 
-.case .roadmap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 28px 0 20px; }
+.case .roadmap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 20px 0 16px; }
 .case .roadmap > div { border-top: 4px solid var(--tom); padding-top: 14px; }
 .case .roadmap h4 span { font: 500 15px var(--body); color: var(--mute); margin-left: 6px; }
 .case .roadmap ul { list-style: none; margin: 8px 0 0; padding: 0; }
-.case .roadmap li { padding: 12px 0; border-top: 1px solid var(--line); }
+.case .roadmap li { padding: 7px 0; border-top: 1px solid var(--line); color: var(--mute); }
 .case .roadmap li:first-child { border-top: 0; }
-.case .roadmap li b { display: block; font-weight: 600; }
+.case .roadmap li b { display: block; font-weight: 600; color: var(--ink); }
 
-.case .closing { background: var(--fir); color: #fff; }
-.case .closing .cta { align-items: center; margin-top: 8px; }
+.case .closing { padding: 44px 0; background: linear-gradient(#4a0e13, #2a0a0d); }
+.case .closing .cta { align-items: center; margin-top: 0; }
 .case .closing .playbtn { margin-top: 0; }
 
 @media (max-width: 820px) {
-  .case .toc { justify-self: stretch; width: 100%; }
-  .case .flow li { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .case section { padding: 40px 0; }
+  .case .hero { padding: 32px 0; }
+  .case .hero .wrap { gap: 24px; }
+  .case .still { display: none; }
+  .case .toc { display: flex; flex-wrap: wrap; gap: 8px; }
+  .case .toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--brass); border-radius: 8px; color: var(--brass-light); font-weight: 600; font-size: 15px; text-decoration: none; }
   .case .rules { columns: 1; }
-  .case .pair, .case .tests, .case .roadmap, .case .stack > div { grid-template-columns: minmax(0, 1fr); }
+  .case .file, .case .tests, .case .roadmap, .case .stack > div { grid-template-columns: minmax(0, 1fr); }
+  .case .file { gap: 20px; }
 }
 /* A desktop frame is too small to read on a phone, so show the phone frame instead */
 @media (max-width: 560px) {
-  .case .frames:not(.solo) { grid-template-columns: minmax(0, 270px); }
-  .case .frames:not(.solo) .desk { display: none; }
+  .case .flow { gap: 24px 16px; }
+  .case .frames { grid-template-columns: minmax(0, 1fr); }
+  .case .frames .desk { display: none; }
+  .case .flow h3 { font-size: 21px; }
+  .case .flow p { font-size: 15px; line-height: 1.45; }
+}
+/* No room beside the play button here, so "Case study" goes under the name */
+@media (max-width: 560px) {
+  body:has(.case) .site-header .wrap { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; align-content: center; }
+  body:has(.case) .mark { align-self: end; line-height: 1.3; }
+  .where { grid-row: 2; margin: 0; padding: 0; border: 0; align-self: start; line-height: 1.3; }
+  body:has(.case) .site-header .playbtn { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+  .case .toc { display: grid; grid-template-columns: repeat(4, auto); }
+  .case .toc a { justify-content: center; padding: 0 6px; }
+}
+@media print {
+  body:has(.case) { color-scheme: light; --bg: #fff; --card: #fff; --ink: #16201c; --mute: #4c5a54; --line: #ccc; --brass-light: #6e141b; }
+  .case .hero, .case .design, .case .deploy, .case .closing { background: none; }
 }

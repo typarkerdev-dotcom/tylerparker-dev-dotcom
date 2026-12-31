@@ -13,8 +13,7 @@ const roadmap = [
     { name: 'Film facts', text: 'A short story from behind the scenes after each pick.' },
     { name: 'Box Office Bet', text: 'Four films from one year. Tap the one that cost the most.' },
     { name: 'Trivia', text: 'Read a fact and guess which film it belongs to.' },
-    { name: 'Past runs', text: 'Look back at the films you crowned, with no account.' },
-    { name: 'Speed', text: 'Find the slowest parts of the game and fix them.' }
+    { name: 'Past runs', text: 'Look back at the films you crowned, with no account.' }
   ] },
   { name: 'Later', note: 'Not scheduled', items: [
     { name: 'Taste profile', text: 'A short read on your taste in films, based on your keepers.' },

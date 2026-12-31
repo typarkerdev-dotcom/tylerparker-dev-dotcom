@@ -21,16 +21,16 @@ const rules = [
   <section id="discovery">
     <div class="wrap">
       <h2>Discovery</h2>
-      <p class="lede">I found a game where you save one movie from every year. It was fun to play, but it felt bloated, and there wasn't much about the movies themselves. I wanted a more streamlined version for deep cinephiles, the people who enjoy knowing what happened behind the scenes and follow the actors and directors they love.</p>
-      <p class="lede">It was also a way to show how I work with AI, and how I manage a project from beginning to end.</p>
+      <p class="lede">I found a game where you save one movie from every year. It was fun to play, but it felt bloated, and there wasn't much about the movies themselves.</p>
+      <p class="lede">I wanted a more streamlined version for deep cinephiles, the people who enjoy knowing what happened behind the scenes and follow the actors and directors they love. It was also a way to show how I work with AI, and how I manage a project from beginning to end.</p>
 
       <h3 class="sub">What I learned from the game that already exists</h3>
-      <dl class="stack">
-        <div v-for="l in lessons" :key="l.name">
-          <dt>{{ l.name }}</dt>
-          <dd><b>There:</b> {{ l.them }}<br><b>Here:</b> {{ l.me }}</dd>
-        </div>
-      </dl>
+      <table class="versus">
+        <thead><tr><td /><th scope="col">The existing game</th><th scope="col">My version</th></tr></thead>
+        <tbody>
+          <tr v-for="l in lessons" :key="l.name"><th scope="row">{{ l.name }}</th><td>{{ l.them }}</td><td>{{ l.me }}</td></tr>
+        </tbody>
+      </table>
       <p class="note">Based on its start and pick screens on December 18, 2026, at desktop and phone sizes.</p>
 
       <h3 class="sub">Eight rules for a calmer game</h3>

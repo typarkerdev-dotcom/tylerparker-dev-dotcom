@@ -68,7 +68,7 @@ const boxHeight = (cols: string[]) => 44 + cols.length * 24
       <div class="facts">
         <p>The plan was to show a short behind the scenes fact after each pick. AI would write two or three per film, once, using only the film's Wikipedia article. I'd check a sample by hand against the source.</p>
         <p>Then I read TMDB's terms. They don't allow its data in connection with an AI application, so I moved the facts to a later release. The game has no AI features today.</p>
-        <p>I plan to ask TMDB before any AI writes them. If the answer is no, I'll pick short Wikipedia quotes by hand instead. Either way, each one will link to its article and the CC BY-SA 4.0 license, and anything AI wrote will say so.</p>
+        <p>On December 30, 2026, I asked TMDB in writing if AI facts from Wikipedia would fit its terms, and I'm waiting for an answer. I can build them in the meantime, but they stay out of the live game until I hear back. If the answer is no, I'll pick short Wikipedia quotes by hand instead. Either way, each one will link to its article and the CC BY-SA 4.0 license, and anything AI wrote will say so.</p>
       </div>
 
       <h3 class="sub">How it was tested</h3>

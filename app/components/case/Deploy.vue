@@ -15,7 +15,7 @@ const roadmap = [
     { name: 'Box Office Bet', text: 'Four films from one year. Tap the one that cost the most.' },
     { name: 'Trivia', text: 'Guess which of four films a cast or crew question is about.' },
     { name: 'Career Gauntlet', text: 'One director or actor, from first film to latest.' },
-    { name: 'Film facts', text: 'A short story from behind the scenes, once the source is settled.' },
+    { name: 'Film facts', text: 'A short story from behind the scenes, once I hear back from TMDB.' },
     { name: 'Past runs', text: 'Look back at the films you crowned, with no account.' }
   ] },
   { name: 'Later', note: 'Not scheduled', items: [

@@ -35,12 +35,13 @@ const roadmap = [
 
       <h3 class="sub">What moved, and why</h3>
       <dl class="stack">
-        <div><dt>Taste profile</dt><dd>Moved to Later. The film suggestions depend on a search project I haven't built yet, and the game works without them.</dd></div>
+        <div><dt>Taste profile</dt><dd>Moved to Later. The movie data it depended on has limited terms of use, and its film suggestions need a search project I haven't built yet.</dd></div>
         <div><dt>Film facts</dt><dd>Moved to Next, because of the TMDB terms <a href="#build">covered in Build</a>.</dd></div>
         <div><dt>Security hardening</dt><dd>Moved to Next to make room for the decade finals, then finished in time for launch after all. That covers the threat model, security headers and request limits.</dd></div>
       </dl>
 
-      <h3 class="sub">The roadmap</h3>
+      <h3 id="roadmap" class="sub">The roadmap</h3>
+      <p class="lede">The next version leans further into what happens behind the scenes, for the movie fans I had in mind from the start.</p>
       <div class="roadmap">
         <div v-for="r in roadmap" :key="r.name">
           <h4>{{ r.name }} <span>{{ r.note }}</span></h4>
@@ -51,7 +52,7 @@ const roadmap = [
       </div>
       <p class="note">Taken from my Jira board on December 30, 2026. Next and Later are plans, and they can change.</p>
 
-      <h3 class="sub">What I'm measuring</h3>
+      <h3 id="measuring" class="sub">What I'm measuring</h3>
       <div class="facts">
         <p>The game keeps daily totals for runs started and finished, years skipped, decade finals finished, gauntlets started and completed, and how often people play again. They're anonymous counts, with nothing stored about the player.</p>
         <p>It's too early to say what they show. The game just launched, and some of the first plays are my own. I haven't set targets either, because I want to see what normal looks like first.</p>

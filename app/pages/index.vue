@@ -188,7 +188,10 @@ useHead({ script: [{ src: '/deck.js', defer: true, tagPosition: 'bodyClose' }] }
           <h2>{{ resume.building.title }}</h2>
           <div>
             <p class="lede">{{ resume.building.body }}</p>
-            <PlayButton large>Play Last Frame Standing</PlayButton>
+            <div class="tryit">
+              <PlayButton large>Play Last Frame Standing</PlayButton>
+              <a class="btn" href="/case-studies/last-frame-standing">Read the case study</a>
+            </div>
           </div>
         </div>
         <ol class="stages">

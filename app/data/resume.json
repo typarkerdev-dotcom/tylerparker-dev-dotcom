@@ -202,7 +202,7 @@
   ],
   "building": {
     "title": "Now building: Last Frame Standing",
-    "body": "Two original movie apps, each taken from user discovery to Figma designs, a Vue and Nuxt build, and deployment on Vercel. Last Frame Standing is the game. Screens and a case study go here as it ships.",
+    "body": "Two original movie apps, each taken from user discovery to Figma designs, a Vue and Nuxt build, and deployment on Vercel. Last Frame Standing is the game, and it's live now.",
     "stages": [
       {
         "name": "Discovery",

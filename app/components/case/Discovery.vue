@@ -62,7 +62,7 @@ const phases = [
       <h3 class="sub">Seven modes, and why v1 has one</h3>
       <div class="facts">
         <p>The plan grew to seven game modes that could all run on the same movie database. I kept v1 to the main one, so I could finish a whole game before starting another.</p>
-        <p>Several of the others already fit the behind the scenes focus. Box Office Bet is about budgets, Trivia is about what happened on set, and Career Gauntlet follows one director or actor. They're all on <a href="#roadmap">the roadmap</a>.</p>
+        <p>Several of the others already fit the behind the scenes focus. Box Office Bet is about budgets, Trivia starts with questions about the cast and crew, and Career Gauntlet follows one director or actor. They're all on <a href="#roadmap">the roadmap</a>.</p>
       </div>
 
       <h3 class="sub">How I managed it</h3>

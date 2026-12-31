@@ -10,15 +10,17 @@ const roadmap = [
     { name: 'A short tutorial', text: 'Three steps before your first run.' }
   ] },
   { name: 'Next', note: 'After v1', items: [
-    { name: 'Film facts', text: 'A short story from behind the scenes after each pick.' },
+    { name: 'Film details', text: 'See who wrote, shot, scored and starred in a film you kept.' },
+    { name: 'Shared people', text: 'Find out which people your kept films have in common.' },
     { name: 'Box Office Bet', text: 'Four films from one year. Tap the one that cost the most.' },
-    { name: 'Trivia', text: 'Read a fact and guess which film it belongs to.' },
+    { name: 'Trivia', text: 'Guess which of four films a cast or crew question is about.' },
+    { name: 'Career Gauntlet', text: 'One director or actor, from first film to latest.' },
+    { name: 'Film facts', text: 'A short story from behind the scenes, once the source is settled.' },
     { name: 'Past runs', text: 'Look back at the films you crowned, with no account.' }
   ] },
   { name: 'Later', note: 'Not scheduled', items: [
     { name: 'Taste profile', text: 'A short read on your taste in films, based on your keepers.' },
     { name: 'Timeline', text: 'Test how well you know when films came out.' },
-    { name: 'Career Gauntlet', text: 'One director or actor, from first film to latest.' },
     { name: 'Era Relay', text: 'A different director or actor for each era.' },
     { name: 'Genre Gauntlet', text: 'One genre, with a taste profile to match. It may end up as part of genre tracks.' }
   ] }

@@ -3,13 +3,13 @@ const REPO = 'https://github.com/typarkerdev-dotcom/last-frame-standing'
 
 const stack = [
   { name: 'Nuxt and TypeScript', why: 'The game and its API live in one repo, and this site runs on Nuxt too.' },
-  { name: 'Postgres on Neon', why: 'It sleeps when nobody is playing, has a free plan and connects to Vercel. I compared it with Turso, Supabase and plain JSON files first.' },
+  { name: 'Postgres on Neon', why: 'It has a free plan and connects to Vercel. I compared it with Turso, Supabase and plain JSON files first.' },
   { name: 'Drizzle', why: 'Tables and queries are written in TypeScript, and every change to the tables is kept in the repo.' },
   { name: 'Vercel', why: 'This site was already there, and every pull request gets a preview link I can play.' }
 ]
 const tests = [
-  { name: 'Unit tests', text: '226 tests cover the rules of the game, the film loader and the database queries. They run on every pull request.' },
-  { name: 'Browser tests', text: '51 Playwright tests play the real build at a desktop size and a phone size. They use made-up films, so they never call TMDB. I already use Cypress, so I picked Playwright to get hands on with both.' },
+  { name: 'Unit tests', text: '226 tests cover the rules, the film loader and the database queries. They run on every pull request.' },
+  { name: 'Browser tests', text: '51 Playwright tests play the real build at desktop and phone sizes. I already use Cypress, so I picked Playwright to get hands on with both.' },
   { name: 'Accessibility', text: 'An axe scan checks every screen, and one test plays a run by keyboard alone. The goal is WCAG 2.2 AA. I haven\'t tried it with a real screen reader yet.', link: { label: 'What it found', url: `${REPO}/blob/main/docs/accessibility.md` } },
   { name: 'Security', text: 'Scans check the packages, the code and the git history for known holes and leaked keys. They found two high severity package problems, and both are fixed.', link: { label: 'Threat model and scan results', url: `${REPO}/blob/main/docs/security.md` } }
 ]
@@ -39,7 +39,7 @@ const boxHeight = (cols: string[]) => 44 + cols.length * 24
       </dl>
 
       <h3 class="sub">How the data fits together</h3>
-      <p class="lede">A script asks TMDB for the most voted films of each year from 1980 to 2025 and saves the top six for each year and genre track. Each year's list is cached, so a pick can load without touching the database. Runs stay in the player's browser. The server only keeps daily totals, like how many runs were started.</p>
+      <p class="lede">A script asks TMDB for the most voted films of each year from 1980 to 2025 and saves the top six for each year and genre track. Runs stay in the player's browser, and the server only keeps daily totals.</p>
       <div class="model" tabindex="0" role="region" aria-label="Data model diagram">
         <svg viewBox="0 0 1080 422" role="img" aria-labelledby="model-title model-desc">
           <title id="model-title">Data model</title>
@@ -62,13 +62,12 @@ const boxHeight = (cols: string[]) => 44 + cols.length * 24
           </g>
         </svg>
       </div>
-      <p class="note">Main columns only. <a :href="`${REPO}/blob/main/docs/data-model.md`">See the full data model</a>. A missing budget is saved as empty, not zero, so the game can say it wasn't reported.</p>
+      <p class="note">Main columns only. <a :href="`${REPO}/blob/main/docs/data-model.md`">See the full data model</a>.</p>
 
       <h3 class="sub">Film facts, and why they're not in v1</h3>
       <div class="facts">
-        <p>The plan was to show a short behind the scenes fact after each pick. AI would write two or three per film, once, using only the film's Wikipedia article. I'd check a sample by hand against the source.</p>
-        <p>Then I read TMDB's terms. They don't allow its data in connection with an AI application, so I moved the facts to a later release. The game has no AI features today.</p>
-        <p>The credit is already worked out. Each fact will link to its Wikipedia article and the CC BY-SA 4.0 license, and say that it was adapted and summarized with AI.</p>
+        <p>The plan was a short behind the scenes fact after each pick, written by AI from the film's Wikipedia article and checked by hand. Then I read TMDB's terms. They don't allow its data in connection with an AI application, so I moved the facts to a later release. The game has no AI features today.</p>
+        <p>On December 30, 2026, I asked TMDB in writing if these facts would fit its terms, and I'm waiting for an answer. If it's no, I'll pick short Wikipedia quotes by hand instead. Either way, each one will link to its article and license, and anything AI wrote will say so.</p>
       </div>
 
       <h3 class="sub">How it was tested</h3>
